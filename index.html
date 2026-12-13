@@ -1,1675 +1,314 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Nursing Handover System | By Osama Basha</title>
-  <meta name="description" content="AI Nursing Handover System Developed By Osama Basha - نظام التسليم والاستلام التمريضي الذكي بالذكاء الاصطناعي وقاعدة البيانات السحابية." />
-  <meta name="keywords" content="AI Nursing Handover System, Osama Basha, نظام التسليم التمريضي, Nursing Handover, التمريض الذكي" />
-  <meta name="author" content="Osama Basha" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --primary: #0f4c81;
-      --primary-dark: #0a355c;
-      --primary-light: #e8f1fa;
-      --accent: #0d9488;
-      --accent-light: #e6f7f5;
-      --danger: #dc2626;
-      --danger-light: #fef2f2;
-      --warning: #d97706;
-      --warning-light: #fffbeb;
-      --success: #16a34a;
-      --success-light: #f0fdf4;
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Cairo', 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ltr {
-      direction: ltr;
-      text-align: left;
-      font-family: 'Inter', 'Cairo', sans-serif;
-    }
-
-    /* ================= AUTH SCREEN ================= */
-    #authScreen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #0a355c 0%, #0f4c81 55%, #0d9488 100%);
-      padding: 20px;
-    }
-
-    .auth-card {
-      background: #fff;
-      width: 100%;
-      max-width: 450px;
-      border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-    }
-
-    .auth-logo {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .auth-logo .icon {
-      width: 60px;
-      height: 60px;
-      background: var(--primary-light);
-      color: var(--primary);
-      border-radius: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      margin-bottom: 10px;
-    }
-
-    .auth-logo h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .auth-logo p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-    }
-
-    .auth-tab {
-      border: none;
-      background: transparent;
-      padding: 9px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      border-radius: 8px;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-
-    .auth-tab.active {
-      background: #fff;
-      color: var(--primary-dark);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-
-    .form-group { margin-bottom: 13px; }
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text);
-      background: #f8fafc;
-      transition: 0.2s;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
-    }
-
-    .btn {
-      padding: 10px 18px;
-      border-radius: 9px;
-      border: none;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: 0.2s;
-    }
-
-    .btn-block { width: 100%; padding: 12px; font-size: 1rem; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: #0f766e; }
-    .btn-save { background: var(--primary); color: #fff; }
-    .btn-save:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
-    .btn-outline:hover { border-color: var(--primary); background: #f8fafc; }
-    .btn-danger { background: var(--danger); color: #fff; }
-
-    .cloud-badge-box {
-      margin-top: 16px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px dashed var(--border);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* ================= MAIN APP ================= */
-    #appShell { display: none; flex-direction: column; min-height: 100vh; }
-
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary), #1565a8);
-      color: #fff;
-      padding: 14px 24px;
-      box-shadow: 0 4px 20px rgba(10, 53, 92, 0.2);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .header-inner {
-      max-width: 1360px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-icon {
-      width: 44px; height: 44px;
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px;
-    }
-
-    .brand-title h1 { font-size: 1.18rem; font-weight: 800; }
-    .brand-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 1px 10px;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #e0f2fe;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .nav-tabs {
-      display: flex;
-      background: rgba(0, 0, 0, 0.22);
-      padding: 4px;
-      border-radius: 10px;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .nav-tab {
-      background: transparent;
-      border: none;
-      color: #e2e8f0;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .nav-tab.active {
-      background: #fff;
-      color: var(--primary-dark);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-
-    .user-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .role-tag {
-      background: #f59e0b;
-      color: #0f172a;
-      padding: 1px 7px;
-      border-radius: 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
-
-    main {
-      max-width: 1360px;
-      width: 100%;
-      margin: 22px auto;
-      padding: 0 20px;
-      flex: 1;
-    }
-
-    .view-section { display: none; }
-    .view-section.active { display: block; }
-
-    /* Shift Bar */
-    .shift-bar {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-      align-items: end;
-    }
-
-    .shift-bar .form-group { margin-bottom: 0; }
-
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .workspace-grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #e2e8f0;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mic-box {
-      background: linear-gradient(180deg, #f8fafc, #eef6ff);
-      border: 1.5px dashed #93c5fd;
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .btn-mic {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 13px 26px;
-      border-radius: 50px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 4px 14px rgba(15, 76, 129, 0.3);
-      transition: 0.2s;
-    }
-
-    .btn-mic.recording {
-      background: var(--danger);
-      animation: pulse 1.4s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
-      70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-    }
-
-    .mic-status { margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
-
-    .samples-bar {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center;
-    }
-    .samples-bar span { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
-    .btn-sample {
-      background: var(--primary-light); color: var(--primary-dark); border: 1px solid #bfdbfe;
-      padding: 4px 10px; border-radius: 6px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-    }
-
-    textarea.transcript-area {
-      width: 100%; min-height: 150px; padding: 12px; border: 1.5px solid var(--border);
-      border-radius: 10px; font-family: inherit; font-size: 0.96rem; line-height: 1.7; resize: vertical;
-    }
-
-    .action-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-
-    /* Report Fields */
-    .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 640px) { .report-grid { grid-template-columns: 1fr; } }
-
-    .report-field {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
-      padding: 10px 12px; border-right: 4px solid var(--primary);
-    }
-    .report-field.full-width { grid-column: 1 / -1; }
-    .report-field.vitals { border-right-color: var(--danger); }
-    .report-field.meds { border-right-color: var(--accent); }
-    .report-field.interventions { border-right-color: #2563eb; }
-    .report-field.condition { border-right-color: var(--warning); }
-    .report-field.pending { border-right-color: #7c3aed; }
-
-    .field-label {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.8rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 5px;
-    }
-    .en-tag {
-      font-family: 'Inter', sans-serif; font-size: 0.74rem; color: var(--text-muted);
-      background: #e2e8f0; padding: 1px 7px; border-radius: 5px;
-    }
-
-    .report-input {
-      width: 100%; border: 1px solid transparent; background: transparent;
-      font-family: 'Cairo', 'Inter', sans-serif; font-size: 0.9rem; color: var(--text);
-      resize: vertical; min-height: 46px; line-height: 1.55; padding: 4px; border-radius: 6px;
-    }
-    .report-input:focus { outline: none; background: #fff; border-color: #93c5fd; }
-
-    /* Stats & Database */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px; margin-bottom: 20px;
-    }
-    .stat-card {
-      background: var(--surface); border-radius: var(--radius); padding: 16px 18px;
-      border: 1px solid var(--border); box-shadow: var(--shadow);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .stat-info h3 { font-size: 0.84rem; color: var(--text-muted); font-weight: 700; }
-    .stat-info .num { font-size: 1.65rem; font-weight: 800; color: var(--primary-dark); }
-
-    .search-toolbar {
-      background: var(--surface); border-radius: var(--radius); padding: 16px 20px;
-      border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 18px;
-    }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .search-input-wrap { flex: 1; min-width: 250px; position: relative; }
-    .search-input-wrap input {
-      width: 100%; padding: 11px 40px 11px 14px; border: 1.5px solid var(--border);
-      border-radius: 10px; font-family: inherit; font-size: 0.95rem;
-    }
-    .search-input-wrap .icon { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); }
-
-    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-pill {
-      padding: 5px 13px; border-radius: 20px; border: 1px solid var(--border);
-      background: #f8fafc; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
-    }
-    .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .history-list { display: flex; flex-direction: column; gap: 14px; }
-    .history-card {
-      background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
-      box-shadow: var(--shadow); padding: 18px;
-    }
-    .history-top {
-      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;
-      gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px;
-    }
-    .meta-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; font-size: 0.8rem; color: var(--text-muted); }
-    .tag { background: #f1f5f9; padding: 2px 9px; border-radius: 6px; font-weight: 600; }
-
-    .acuity-badge { padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 800; }
-    .acuity-Stable { background: var(--success-light); color: var(--success); border: 1px solid #bbf7d0; }
-    .acuity-Moderate { background: var(--warning-light); color: var(--warning); border: 1px solid #fde68a; }
-    .acuity-Critical { background: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; }
-
-    .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; font-size: 0.88rem; }
-    .h-item { background: #f8fafc; padding: 8px 11px; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .h-item strong { display: block; font-size: 0.78rem; color: var(--primary); margin-bottom: 2px; }
-    .history-actions { display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0; flex-wrap: wrap; }
-    .btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 7px; }
-
-    /* Admin Table */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 11px 14px; text-align: right; border-bottom: 1px solid #e2e8f0; }
-    th { background: #f8fafc; font-weight: 800; color: var(--primary-dark); }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: #fff; border-radius: 16px; max-width: 560px; width: 100%;
-      padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
-    }
-
-    .toast {
-      position: fixed; bottom: 22px; left: 22px; background: #0f172a; color: #fff;
-      padding: 12px 20px; border-radius: 10px; font-size: 0.9rem; font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2); transform: translateY(100px); opacity: 0;
-      transition: 0.3s; z-index: 1000;
-    }
-    .toast.show { transform: translateY(0); opacity: 1; }
-
-    footer {
-      text-align: center; padding: 16px; background: #fff; border-top: 1px solid var(--border);
-      font-size: 0.85rem; color: var(--text-muted); margin-top: 30px;
-    }
-    footer strong { color: var(--primary-dark); }
-
-    @media print {
-      header, .mic-box, .samples-bar, .action-row, .search-toolbar, .history-actions, footer { display: none !important; }
-      .workspace-grid { grid-template-columns: 1fr; }
-      .card:first-child { display: none; }
-      .print-header { display: block !important; }
-    }
-    .print-header { display: none; text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 16px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Nursing Handover System | By Osama Basha</title>
+<meta name="author" content="Osama Basha">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0f4c81;--pd:#0a355c;--a:#0d9488;--r:#dc2626;--w:#d97706;--g:#16a34a;--bg:#f1f5f9;--b:#cbd5e1;--m:#475569}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:#0f172a;line-height:1.6}
+.ltr{direction:ltr;text-align:left}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a355c,#0f4c81 55%,#0d9488);padding:16px}
+.box{background:#fff;border-radius:18px;padding:26px 22px;width:100%;max-width:430px}
+.logo{text-align:center;margin-bottom:16px}.logo i{font-style:normal;font-size:34px}
+.logo h1{font-size:1.2rem;color:var(--pd);font-weight:800}.logo p{font-size:.82rem;color:var(--m)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f5f9;padding:4px;border-radius:10px;margin-bottom:14px}
+.tabs button{border:0;background:0;padding:9px;font:700 .9rem Cairo;border-radius:8px;color:var(--m);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--pd);box-shadow:0 2px 6px #0001}
+.fg{margin-bottom:11px}.fg label{display:block;font-size:.8rem;font-weight:700;color:var(--m);margin-bottom:4px}
+.in{width:100%;padding:10px 12px;border:1.5px solid var(--b);border-radius:9px;font:.92rem Cairo;background:#f8fafc}
+.in:focus{outline:0;border-color:var(--p);background:#fff}
+.btn{padding:10px 16px;border-radius:9px;border:0;font:700 .9rem Cairo;cursor:pointer;background:#e2e8f0;color:#0f172a}
+.btn.p{background:var(--a);color:#fff}.btn.s{background:var(--p);color:#fff}.btn.o{background:#fff;border:1.5px solid var(--b)}
+.btn.blk{width:100%;padding:12px}.btn.sm{padding:5px 11px;font-size:.78rem}
+#app{display:none}
+header{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:12px 16px;position:sticky;top:0;z-index:50}
+.hin{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hin h1{font-size:1.05rem;font-weight:800}.hin small{background:#fff2;padding:1px 9px;border-radius:20px;font-size:.72rem}
+.nav{display:flex;gap:4px;background:#0003;padding:4px;border-radius:10px;flex-wrap:wrap}
+.nav button{border:0;background:0;color:#e2e8f0;padding:7px 12px;border-radius:8px;font:700 .84rem Cairo;cursor:pointer}
+.nav button.on{background:#fff;color:var(--pd)}
+.me{display:flex;gap:8px;align-items:center;font-size:.82rem;font-weight:700}
+.role{background:#f59e0b;color:#0f172a;padding:1px 8px;border-radius:10px;font-size:.72rem}
+.out{background:0;border:0;color:#fecaca;font:800 .82rem Cairo;cursor:pointer}
+main{max-width:1200px;margin:18px auto;padding:0 14px}
+.sec{display:none}.sec.on{display:block}
+.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{font-size:1rem;color:var(--pd);margin-bottom:12px}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.mic{background:#eef6ff;border:1.5px dashed #93c5fd;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px}
+.bm{background:var(--p);color:#fff;border:0;padding:12px 24px;border-radius:50px;font:700 .95rem Cairo;cursor:pointer}
+.bm.rec{background:var(--r);animation:pl 1.4s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #dc262699}70%{box-shadow:0 0 0 14px #dc262600}100%{box-shadow:0 0 0 0 #dc262600}}
+textarea.in{min-height:90px;resize:vertical}
+.rf{background:#f8fafc;border:1px solid #e2e8f0;border-right:4px solid var(--p);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.rf label{font-size:.78rem;font-weight:800;color:var(--pd)}
+.rf textarea{width:100%;border:1px solid transparent;background:0;font:.9rem Cairo;min-height:44px;resize:vertical;border-radius:6px;padding:4px}
+.rf textarea:focus{outline:0;background:#fff;border-color:#93c5fd}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hc{background:#fff;border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:8px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;font-size:.78rem;color:var(--m);margin-top:4px}
+.tg span{background:#f1f5f9;padding:1px 8px;border-radius:6px;font-weight:600}
+.bd{padding:2px 10px;border-radius:20px;font-size:.76rem;font-weight:800;height:fit-content}
+.Stable{background:#f0fdf4;color:var(--g)}.Moderate{background:#fffbeb;color:var(--w)}.Critical{background:#fef2f2;color:var(--r)}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;font-size:.86rem}
+.hg div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;white-space:pre-line}
+.hg b{display:block;font-size:.76rem;color:var(--p)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pills button{padding:4px 12px;border-radius:20px;border:1px solid var(--b);background:#f8fafc;font:700 .8rem Cairo;cursor:pointer}
+.pills button.on{background:var(--p);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #e2e8f0}
+.tw{overflow-x:auto}
+.mo{position:fixed;inset:0;background:#0f172a8c;display:none;align-items:center;justify-content:center;z-index:99;padding:14px}
+.mo.on{display:flex}.mb{background:#fff;border-radius:16px;max-width:540px;width:100%;padding:20px;max-height:90vh;overflow:auto}
+.toast{position:fixed;bottom:20px;left:20px;background:#0f172a;color:#fff;padding:11px 18px;border-radius:10px;font-weight:700;transform:translateY(90px);opacity:0;transition:.3s;z-index:200}
+.toast.on{transform:none;opacity:1}
+.empty{text-align:center;color:var(--m);padding:30px}
+</style>
 </head>
 <body>
 
-  <!-- ==================== 1. LOGIN & REGISTER SCREEN ==================== -->
-  <div id="authScreen">
-    <div class="auth-card">
-      <div class="auth-logo">
-        <div class="icon">🩺</div>
-        <h1>AI Nursing Handover System</h1>
-        <p>Developed By Osama Basha • بوابة الدخول الآمنة للتمريض</p>
+<div id="auth"><div class="box">
+  <div class="logo"><i>🩺</i><h1>AI Nursing Handover System</h1><p>Developed By Osama Basha • بوابة الدخول الآمنة للتمريض</p></div>
+  <div class="tabs"><button id="tL" class="on" onclick="mode('l')">🔐 تسجيل الدخول</button><button id="tR" onclick="mode('r')">📝 إنشاء حساب جديد</button></div>
+  <form id="fL" onsubmit="doLogin(event)">
+    <div class="fg"><label>📧 البريد الإلكتروني</label><input id="lE" type="email" class="in ltr" required></div>
+    <div class="fg"><label>🔑 كلمة المرور</label><input id="lP" type="password" class="in ltr" required></div>
+    <button class="btn s blk">دخول إلى النظام</button>
+  </form>
+  <form id="fR" style="display:none" onsubmit="doRegister(event)">
+    <div class="fg"><label>👩‍⚕️ الاسم الكامل</label><input id="rN" class="in" required placeholder="مثال: م. سارة أحمد"></div>
+    <div class="fg"><label>🏥 القسم</label><input id="rD" class="in" required value="ICU / الرعاية المركزة"></div>
+    <div class="fg"><label>📧 البريد الإلكتروني</label><input id="rE" type="email" class="in ltr" required></div>
+    <div class="fg"><label>🔑 كلمة المرور (6 أحرف على الأقل)</label><input id="rP" type="password" minlength="6" class="in ltr" required></div>
+    <button class="btn p blk">إنشاء حساب جديد والدخول</button>
+  </form>
+</div></div>
+
+<div id="app">
+<header><div class="hin">
+  <div><h1>🩺 AI Nursing Handover System</h1><small>Developed By Osama Basha</small></div>
+  <div class="nav">
+    <button id="n-h" class="on" onclick="tab('h')">🎙️ تسليم جديد</button>
+    <button id="n-d" onclick="tab('d')">🗄️ قاعدة البيانات (<span id="cnt">0</span>)</button>
+    <button id="n-a" style="display:none" onclick="tab('a')">👑 لوحة الأدمن</button>
+  </div>
+  <div class="me"><span id="uName"></span><span class="role" id="uRole"></span><button class="out" onclick="auth.signOut()">خروج 🚪</button></div>
+</div></header>
+
+<main>
+<section id="s-h" class="sec on">
+  <div class="card"><div class="bar">
+    <div class="fg"><label>👩‍⚕️ الممرض/ة المسلِّم</label><input id="nurse" class="in" readonly></div>
+    <div class="fg"><label>📥 الممرض/ة المستلِم</label><select id="toUid" class="in"></select></div>
+    <div class="fg"><label>🏥 القسم / العنبر</label><input id="dept" class="in"></div>
+    <div class="fg"><label>⏰ الشيفت</label><select id="shift" class="in"><option value="Morning (صباحي)">صباحي</option><option value="Evening (مسائي)">مسائي</option><option value="Night (ليلي)">ليلي</option></select></div>
+    <div class="fg"><label>🛏️ السرير / الغرفة</label><input id="bed" class="in" placeholder="مثال: Bed 04"></div>
+    <div class="fg"><label>🚦 تصنيف الحالة</label><select id="acuity" class="in"><option value="Stable">🟢 مستقرة</option><option value="Moderate">🟡 متوسطة</option><option value="Critical">🔴 حرجة</option></select></div>
+  </div></div>
+  <div class="grid">
+    <div class="card">
+      <h3>🎙️ التسجيل الصوتي (عربي + English)</h3>
+      <div class="mic">
+        <select id="lang" class="in" style="max-width:260px;margin:0 auto 10px"><option value="ar-EG">🇪🇬 عربي + إنجليزي (مصر)</option><option value="ar-SA">🇸🇦 عربي + إنجليزي (الخليج)</option><option value="en-US">🇺🇸 English</option></select>
+        <button class="bm" id="bm" onclick="toggleRec()">🎤 ابدأ التحدث</button>
+        <div id="ms" style="margin-top:8px;font-size:.82rem;color:var(--m)">اضغط وتحدث بالعربي والإنجليزي</div>
       </div>
-
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="authTabLogin" onclick="switchAuthMode('login')">🔐 تسجيل الدخول</button>
-        <button class="auth-tab" id="authTabRegister" onclick="switchAuthMode('register')">📝 إنشاء حساب جديد</button>
-      </div>
-
-      <!-- Login Form -->
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label>📧 البريد الإلكتروني (Email)</label>
-          <input type="email" id="loginEmail" class="form-control ltr" required placeholder="nurse@hospital.com" />
-        </div>
-        <div class="form-group">
-          <label>🔑 كلمة المرور (Password)</label>
-          <input type="password" id="loginPassword" class="form-control ltr" required placeholder="••••••••" />
-        </div>
-        <button type="submit" class="btn btn-save btn-block">دخول إلى النظام</button>
-      </form>
-
-      <!-- Register Form -->
-      <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
-        <div class="form-group">
-          <label>👩‍⚕️ الاسم الكامل (Full Name)</label>
-          <input type="text" id="regName" class="form-control" required placeholder="مثال: م. سارة أحمد" />
-        </div>
-        <div class="form-group">
-          <label>🏥 القسم الافتراضي (Department)</label>
-          <input type="text" id="regDept" class="form-control" required value="ICU / الرعاية المركزة" />
-        </div>
-        <div class="form-group">
-          <label>📧 البريد الإلكتروني (Email)</label>
-          <input type="email" id="regEmail" class="form-control ltr" required placeholder="nurse@hospital.com" />
-        </div>
-        <div class="form-group">
-          <label>🔑 كلمة المرور (6 أحرف على الأقل)</label>
-          <input type="password" id="regPassword" class="form-control ltr" required minlength="6" placeholder="••••••••" />
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">إنشاء حساب جديد والدخول</button>
-      </form>
-
-      <div class="cloud-badge-box">
-        <span id="cloudModeIndicator">🟢 الوضع السحابي التشاركي جاهز</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="openCloudSetup()">⚙️ ربط السحابة</button>
-      </div>
+      <div class="fg"><label>📝 النص المسجّل (قابل للتعديل)</label><textarea id="raw" class="in" style="min-height:130px"></textarea></div>
+      <div class="row"><button class="btn p" style="flex:1" onclick="organize()">✨ تنظيم التقرير</button><button class="btn" onclick="clearForm()">🗑️ مسح</button></div>
+    </div>
+    <div class="card">
+      <h3>📋 التقرير التمريضي المنظم</h3>
+      <div class="rf"><label>1. اسم المريض والتشخيص</label><textarea id="f_patient" placeholder="Patient Name (Age) — Diagnosis"></textarea></div>
+      <div class="rf"><label>2. العلامات الحيوية</label><textarea id="f_vitals" class="ltr" placeholder="BP | HR | SpO2 | Temp"></textarea></div>
+      <div class="rf"><label>3. الأدوية والمحاليل</label><textarea id="f_meds"></textarea></div>
+      <div class="rf"><label>4. التدخلات التمريضية</label><textarea id="f_interventions"></textarea></div>
+      <div class="rf"><label>5. حالة المريض الحالية</label><textarea id="f_condition"></textarea></div>
+      <div class="rf"><label>6. الفحوصات المطلوبة</label><textarea id="f_pending"></textarea></div>
+      <div class="row"><button class="btn s" style="flex:1" onclick="save()">💾 حفظ وتسليم الحالة</button><button class="btn o" onclick="copyRep()">📋 نسخ</button></div>
     </div>
   </div>
+</section>
 
-  <!-- ==================== 2. MAIN SYSTEM SHELL ==================== -->
-  <div id="appShell">
-    <header>
-      <div class="header-inner">
-        <div class="brand">
-          <div class="brand-icon">🩺</div>
-          <div class="brand-title">
-            <h1>AI Nursing Handover System</h1>
-            <span class="brand-badge">Developed By Osama Basha</span>
-          </div>
-        </div>
-
-        <div class="header-actions">
-          <div class="nav-tabs">
-            <button class="nav-tab active" id="tab-handover" onclick="switchTab('handover')">🎙️ تسليم جديد</button>
-            <button class="nav-tab" id="tab-database" onclick="switchTab('database')">🗄️ قاعدة البيانات (<span id="db-count-badge">0</span>)</button>
-            <button class="nav-tab" id="tab-admin" style="display:none;" onclick="switchTab('admin')">👑 لوحة تحكم الأدمن</button>
-          </div>
-
-          <div class="user-pill">
-            <span id="currentUserDisplay">Osama Basha</span>
-            <span class="role-tag" id="currentRoleBadge">Admin</span>
-            <button onclick="logoutUser()" style="background:none;border:none;color:#fecaca;cursor:pointer;font-weight:800;margin-right:4px;" title="تسجيل الخروج">خروج 🚪</button>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <!-- TAB 1: NEW HANDOVER -->
-      <section id="view-handover" class="view-section active">
-        <div class="shift-bar">
-          <div class="form-group">
-            <label>👩‍⚕️ الممرض/ة المسلِّم</label>
-            <input type="text" id="nurseName" class="form-control" />
-          </div>
-          <div class="form-group">
-            <label>🏥 القسم / العنبر</label>
-            <input type="text" id="department" class="form-control" value="ICU / الرعاية المركزة" />
-          </div>
-          <div class="form-group">
-            <label>⏰ الشيفت (Shift)</label>
-            <select id="shiftType" class="form-control">
-              <option value="Morning (صباحي 8ص - 2م)">صباحي (Morning 8AM - 2PM)</option>
-              <option value="Evening (مسائي 2م - 8م)">مسائي (Evening 2PM - 8PM)</option>
-              <option value="Night (ليلي 8م - 8ص)">ليلي (Night 8PM - 8AM)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>🛏️ رقم السرير / الغرفة</label>
-            <input type="text" id="bedNumber" class="form-control" placeholder="مثال: Bed 04" />
-          </div>
-          <div class="form-group">
-            <label>🚦 تصنيف الحالة</label>
-            <select id="acuityLevel" class="form-control">
-              <option value="Stable">🟢 مستقرة (Stable)</option>
-              <option value="Moderate">🟡 متوسطة (Moderate)</option>
-              <option value="Critical">🔴 حرجة (Critical)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="workspace-grid">
-          <!-- Left: Voice Input -->
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">🎙️ التسجيل الصوتي الذكي (عربي + English)</div>
-              <span style="font-size:0.76rem;background:var(--accent-light);color:#0f766e;padding:2px 9px;border-radius:12px;font-weight:700;" id="aiModeLabel">AI Ready</span>
-            </div>
-
-            <div class="mic-box">
-              <div style="margin-bottom:12px;">
-                <select id="voiceLang" class="form-control" style="max-width:250px;margin:0 auto;">
-                  <option value="ar-EG">🇪🇬 عربي + مصطلحات إنجليزية (مصر)</option>
-                  <option value="ar-SA">🇸🇦 عربي + مصطلحات إنجليزية (الخليج)</option>
-                  <option value="en-US">🇺🇸 English Medical Only</option>
-                </select>
-              </div>
-
-              <button class="btn-mic" id="btnMic" onclick="toggleRecording()">
-                <span id="micIcon">🎤</span>
-                <span id="micText">ابدأ التحدث بالميكروفون</span>
-              </button>
-
-              <div class="mic-status" id="micStatus">
-                اضغط على الميكروفون وتحدث بحرية بالعربي والإنجليزي
-              </div>
-            </div>
-
-            <div class="samples-bar">
-              <span>تجربة سريعة:</span>
-              <button class="btn-sample" onclick="loadSample(1)">حالة Pneumonia</button>
-              <button class="btn-sample" onclick="loadSample(2)">حالة DKA</button>
-              <button class="btn-sample" onclick="loadSample(3)">حالة Post-CABG</button>
-            </div>
-
-            <div class="form-group">
-              <label>📝 النص المسجّل (قابل للتعديل اليدوي):</label>
-              <textarea id="rawTranscript" class="transcript-area" placeholder="سيظهر كلامك هنا تلقائياً..."></textarea>
-            </div>
-
-            <div class="action-row">
-              <button class="btn btn-primary" style="flex:1;" id="btnProcess" onclick="processHandover()">
-                ✨ تنظيم التقرير بالذكاء الاصطناعي
-              </button>
-              <button class="btn btn-secondary" onclick="clearForm()">🗑️ مسح</button>
-            </div>
-          </div>
-
-          <!-- Right: 6-Section Structured Report -->
-          <div class="card">
-            <div class="print-header">
-              <h2>AI Nursing Handover Report — By Osama Basha</h2>
-              <p id="printMeta"></p>
-            </div>
-
-            <div class="card-header">
-              <div class="card-title">📋 التقرير التمريضي المنظم</div>
-              <span style="font-size:0.78rem;color:var(--text-muted);">اضغط على أي خانة للتعديل المباشر</span>
-            </div>
-
-            <div class="report-grid">
-              <div class="report-field full-width">
-                <div class="field-label">
-                  <span>1. اسم المريض والتشخيص</span>
-                  <span class="en-tag">Patient Name & Diagnosis</span>
-                </div>
-                <textarea id="f_patient" class="report-input" placeholder="Patient Name (Age) — Diagnosis"></textarea>
-              </div>
-
-              <div class="report-field vitals">
-                <div class="field-label">
-                  <span>2. العلامات الحيوية</span>
-                  <span class="en-tag">Vital Signs</span>
-                </div>
-                <textarea id="f_vitals" class="report-input ltr" placeholder="BP | HR | SpO2 | Temp | RR"></textarea>
-              </div>
-
-              <div class="report-field condition">
-                <div class="field-label">
-                  <span>5. حالة المريض الحالية</span>
-                  <span class="en-tag">Patient Condition</span>
-                </div>
-                <textarea id="f_condition" class="report-input" placeholder="Consciousness, pain, stability..."></textarea>
-              </div>
-
-              <div class="report-field meds full-width">
-                <div class="field-label">
-                  <span>3. الأدوية والمحاليل الوريدية</span>
-                  <span class="en-tag">Medications & IV Fluids</span>
-                </div>
-                <textarea id="f_meds" class="report-input" placeholder="Medications, doses, IV infusions..."></textarea>
-              </div>
-
-              <div class="report-field interventions">
-                <div class="field-label">
-                  <span>4. التدخلات التمريضية</span>
-                  <span class="en-tag">Nursing Interventions</span>
-                </div>
-                <textarea id="f_interventions" class="report-input" placeholder="Cannulas, catheters, O2 therapy, dressings..."></textarea>
-              </div>
-
-              <div class="report-field pending">
-                <div class="field-label">
-                  <span>6. الفحوصات والتحاليل المطلوبة</span>
-                  <span class="en-tag">Pending Investigations</span>
-                </div>
-                <textarea id="f_pending" class="report-input" placeholder="Labs, X-Ray, ECG, Echo..."></textarea>
-              </div>
-            </div>
-
-            <div class="action-row" style="margin-top:18px;">
-              <button class="btn btn-save" style="flex:1;" onclick="saveToDatabase()">💾 حفظ في قاعدة البيانات</button>
-              <button class="btn btn-outline" onclick="copyReport()">📋 نسخ</button>
-              <button class="btn btn-outline" onclick="printReport()">🖨️ طباعة / PDF</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: DATABASE & HISTORY -->
-      <section id="view-database" class="view-section">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-info"><h3>إجمالي التقارير</h3><div class="num" id="stat-total">0</div></div>
-            <div style="font-size:28px;">📁</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-info"><h3>المرضى المسجلين</h3><div class="num" id="stat-patients">0</div></div>
-            <div style="font-size:28px;">🧑‍⚕️</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-info"><h3>حالات اليوم</h3><div class="num" id="stat-today">0</div></div>
-            <div style="font-size:28px;">📅</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-info"><h3>الحالات الحرجة</h3><div class="num" id="stat-critical" style="color:var(--danger);">0</div></div>
-            <div style="font-size:28px;">🚨</div>
-          </div>
-        </div>
-
-        <div class="search-toolbar">
-          <div class="search-row">
-            <div class="search-input-wrap">
-              <span class="icon">🔍</span>
-              <input type="text" id="searchInput" oninput="renderDatabase()" placeholder="ابحث باسم المريض، التشخيص، الدواء، اسم الممرضة، أو رقم السرير..." />
-            </div>
-            <button class="btn btn-outline" onclick="exportCSV()">📊 تصدير Excel</button>
-            <button class="btn btn-outline" onclick="exportJSON()">💾 نسخ احتياطي</button>
-          </div>
-
-          <div class="filter-pills">
-            <button class="filter-pill active" onclick="setFilter('all', this)">الكل</button>
-            <button class="filter-pill" onclick="setFilter('today', this)">📅 حالات اليوم</button>
-            <button class="filter-pill" onclick="setFilter('Critical', this)">🔴 الحالات الحرجة</button>
-            <button class="filter-pill" onclick="setFilter('Morning', this)">☀️ صباحي</button>
-            <button class="filter-pill" onclick="setFilter('Evening', this)">🌤️ مسائي</button>
-            <button class="filter-pill" onclick="setFilter('Night', this)">🌙 ليلي</button>
-          </div>
-        </div>
-
-        <div id="historyList" class="history-list"></div>
-      </section>
-
-      <!-- TAB 3: ADMIN CONTROL PANEL (ONLY FOR OSAMA BASHA / ADMINS) -->
-      <section id="view-admin" class="view-section">
-        <div class="card" style="margin-bottom:20px;">
-          <div class="card-header">
-            <div class="card-title">👑 لوحة تحكم الأدمن وإدارة النظام — By Osama Basha</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-outline btn-sm" onclick="openCloudSetup()">☁️ إعدادات السحابة (Firebase)</button>
-              <button class="btn btn-outline btn-sm" onclick="openAiSetup()">🤖 إعدادات Gemini API</button>
-            </div>
-          </div>
-          <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">
-            بصفتك مدير النظام (Admin)، لديك صلاحية كاملة لمراجعة حسابات الممرضين المسجلين، ترقية أي عضو إلى مشرف، إيقاف أو حذف أي حساب، وتعديل أو حذف أي تقرير طبي في قاعدة البيانات.
-          </p>
-
-          <h4 style="margin-bottom:10px;color:var(--primary-dark);">👥 قائمة حسابات المستخدمين المسجلين (<span id="usersCount">0</span>)</h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>الاسم</th>
-                  <th>البريد الإلكتروني</th>
-                  <th>القسم</th>
-                  <th>الصلاحية (Role)</th>
-                  <th>الحالة</th>
-                  <th>إجراءات الأدمن</th>
-                </tr>
-              </thead>
-              <tbody id="adminUsersTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <strong>AI Nursing Handover System</strong> — Developed & Controlled <strong>By Osama Basha</strong>
-    </footer>
-  </div>
-
-  <!-- EDIT RECORD MODAL (ADMIN / OWNER) -->
-  <div class="modal-backdrop" id="editRecordModal">
-    <div class="modal-box">
-      <h3>✏️ تعديل بيانات التقرير المحفوظ</h3>
-      <input type="hidden" id="editRecId" />
-      <div class="form-group">
-        <label>اسم المريض والتشخيص</label>
-        <input type="text" id="editPatient" class="form-control" />
-      </div>
-      <div class="form-group">
-        <label>تصنيف الحالة</label>
-        <select id="editAcuity" class="form-control">
-          <option value="Stable">Stable</option>
-          <option value="Moderate">Moderate</option>
-          <option value="Critical">Critical</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>العلامات الحيوية</label>
-        <input type="text" id="editVitals" class="form-control ltr" />
-      </div>
-      <div class="form-group">
-        <label>الأدوية والمحاليل</label>
-        <textarea id="editMeds" class="form-control" rows="2"></textarea>
-      </div>
-      <div class="form-group">
-        <label>التدخلات التمريضية</label>
-        <textarea id="editInterventions" class="form-control" rows="2"></textarea>
-      </div>
-      <div class="form-group">
-        <label>حالة المريض</label>
-        <input type="text" id="editCondition" class="form-control" />
-      </div>
-      <div class="form-group">
-        <label>الفحوصات المطلوبة</label>
-        <textarea id="editPending" class="form-control" rows="2"></textarea>
-      </div>
-      <div style="display:flex;gap:10px;justify-content:flex-end;">
-        <button class="btn btn-secondary" onclick="closeModal('editRecordModal')">إلغاء</button>
-        <button class="btn btn-save" onclick="submitEditRecord()">حفظ التعديلات</button>
-      </div>
+<section id="s-d" class="sec">
+  <div class="card">
+    <input id="q" class="in" oninput="draw()" placeholder="🔍 ابحث باسم المريض أو التشخيص أو الدواء أو السرير...">
+    <div class="pills">
+      <button class="on" onclick="setF('all',this)">الكل</button><button onclick="setF('today',this)">📅 اليوم</button><button onclick="setF('Critical',this)">🔴 الحرجة</button>
     </div>
   </div>
+  <div id="list"></div>
+</section>
 
-  <!-- CLOUD FIREBASE CONFIG MODAL -->
-  <div class="modal-backdrop" id="cloudModal">
-    <div class="modal-box">
-      <h3>☁️ ربط قاعدة البيانات السحابية المشتركة (Firebase)</h3>
-      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">
-        لجعل جميع أصحابك يسجلون الدخول من أجهزتهم وموبايلاتهم ويرون نفس التقارير لحظياً، الصق كود <b>Firebase Config (JSON)</b> هنا (مجاني 100% من Google Firebase):
-      </p>
-      <div class="form-group">
-        <label>Firebase Config JSON</label>
-        <textarea id="firebaseConfigInput" class="form-control ltr" rows="6" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'></textarea>
-      </div>
-      <div style="display:flex;gap:10px;justify-content:flex-end;">
-        <button class="btn btn-secondary" onclick="closeModal('cloudModal')">إغلاق</button>
-        <button class="btn btn-save" onclick="saveFirebaseConfig()">حفظ وتفعيل السحابة</button>
-      </div>
-    </div>
+<section id="s-a" class="sec">
+  <div class="card">
+    <h3>👑 لوحة تحكم الأدمن</h3>
+    <p style="font-size:.88rem;color:var(--m);margin-bottom:10px">من هنا تدير الحسابات: ترقية، إيقاف، وتفعيل. وتقدر تعدّل أو تمسح أي تقرير من تاب قاعدة البيانات.</p>
+    <div class="tw"><table><thead><tr><th>الاسم</th><th>البريد</th><th>القسم</th><th>الصلاحية</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="ut"></tbody></table></div>
   </div>
-
-  <!-- GEMINI AI CONFIG MODAL -->
-  <div class="modal-backdrop" id="aiModal">
-    <div class="modal-box">
-      <h3>🤖 إعداد مفتاح الذكاء الاصطناعي السحابي (اختياري)</h3>
-      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">
-        النظام يعمل افتراضياً بمحرك تحليل طبي مدمج. يمكنك إضافة مفتاح <b>Google Gemini API Key</b> مجاني لزيادة دقة فهم الجمل الطويلة:
-      </p>
-      <div class="form-group">
-        <label>Gemini API Key</label>
-        <input type="password" id="geminiKeyInput" class="form-control ltr" placeholder="AIzaSy..." />
-      </div>
-      <div style="display:flex;gap:10px;justify-content:flex-end;">
-        <button class="btn btn-secondary" onclick="closeModal('aiModal')">إغلاق</button>
-        <button class="btn btn-save" onclick="saveGeminiKey()">حفظ المفتاح</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <!-- Firebase SDKs (Loaded dynamically if config is provided) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-  <script>
-    // ========================================================
-    // STORAGE KEYS & DEFAULT ADMIN SEED (OSAMA BASHA)
-    // ========================================================
-    const USERS_KEY = 'ob_handover_users_v2';
-    const SESSION_KEY = 'ob_handover_session_v2';
-    const RECORDS_KEY = 'ob_handover_records_v2';
-    const FB_CONFIG_KEY = 'ob_firebase_config_v2';
-    const GEMINI_KEY = 'ob_gemini_api_key_v2';
-
-    let fbApp = null, fbAuth = null, fbDb = null, useCloud = false;
-    let currentUser = null;
-    let cachedRecords = [];
-    let cachedUsers = [];
-    let currentFilter = 'all';
-    let recognition = null, isRecording = false;
-
-    // Seed default Admin account (Osama Basha) if local storage is empty
-    function ensureDefaultAdmin() {
-      let users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-      if (users.length === 0) {
-        users.push({
-          id: 'admin-osama',
-          name: 'Osama Basha (Admin)',
-          email: 'osama@admin.com',
-          password: btoa('123456'),
-          department: 'ICU / الإدارة',
-          role: 'admin',
-          active: true
-        });
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
-      }
-    }
-
-    // Initialize Firebase if configured
-    function initCloudIfConfigured() {
-      const rawCfg = localStorage.getItem(FB_CONFIG_KEY);
-      if (!rawCfg) return false;
-      try {
-        const cfg = JSON.parse(rawCfg);
-        if (!firebase.apps.length) {
-          fbApp = firebase.initializeApp(cfg);
-        } else {
-          fbApp = firebase.app();
-        }
-        fbAuth = firebase.auth();
-        fbDb = firebase.firestore();
-        useCloud = true;
-        document.getElementById('cloudModeIndicator').textContent = '☁️ متصل بقاعدة البيانات السحابية (Firebase)';
-        return true;
-      } catch (e) {
-        console.error('Firebase init error:', e);
-        return false;
-      }
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
-    }
-
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function openCloudSetup() {
-      document.getElementById('firebaseConfigInput').value = localStorage.getItem(FB_CONFIG_KEY) || '';
-      document.getElementById('cloudModal').classList.add('open');
-    }
-    function saveFirebaseConfig() {
-      const val = document.getElementById('firebaseConfigInput').value.trim();
-      if (!val) {
-        localStorage.removeItem(FB_CONFIG_KEY);
-        showToast('تم إلغاء الربط السحابي — أعد تحميل الصفحة');
-        location.reload();
-        return;
-      }
-      try {
-        JSON.parse(val);
-        localStorage.setItem(FB_CONFIG_KEY, val);
-        showToast('✅ تم حفظ إعدادات السحابة — جاري التحديث...');
-        setTimeout(() => location.reload(), 900);
-      } catch (e) {
-        alert('صيغة JSON غير صحيحة، تأكد من نسخ كود firebaseConfig بشكل صحيح.');
-      }
-    }
-
-    function openAiSetup() {
-      document.getElementById('geminiKeyInput').value = localStorage.getItem(GEMINI_KEY) || '';
-      document.getElementById('aiModal').classList.add('open');
-    }
-    function saveGeminiKey() {
-      const k = document.getElementById('geminiKeyInput').value.trim();
-      if (k) localStorage.setItem(GEMINI_KEY, k);
-      else localStorage.removeItem(GEMINI_KEY);
-      closeModal('aiModal');
-      showToast('✅ تم حفظ إعدادات الذكاء الاصطناعي');
-    }
-
-    // ========================================================
-    // AUTHENTICATION (LOGIN / REGISTER / ADMIN ROLES)
-    // ========================================================
-    function switchAuthMode(mode) {
-      document.getElementById('authTabLogin').classList.toggle('active', mode === 'login');
-      document.getElementById('authTabRegister').classList.toggle('active', mode === 'register');
-      document.getElementById('loginForm').style.display = mode === 'login' ? 'block' : 'none';
-      document.getElementById('registerForm').style.display = mode === 'register' ? 'block' : 'none';
-    }
-
-    async function handleRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const dept = document.getElementById('regDept').value.trim();
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const password = document.getElementById('regPassword').value;
-
-      if (useCloud) {
-        try {
-          const cred = await fbAuth.createUserWithEmailAndPassword(email, password);
-          const usersSnap = await fbDb.collection('users').get();
-          const isFirstUser = usersSnap.empty; // First user becomes Admin!
-          const userDoc = {
-            uid: cred.user.uid,
-            name,
-            email,
-            department: dept,
-            role: isFirstUser ? 'admin' : 'nurse',
-            active: true,
-            createdAt: new Date().toISOString()
-          };
-          await fbDb.collection('users').doc(cred.user.uid).set(userDoc);
-          enterApp(userDoc);
-          showToast('🎉 تم إنشاء حسابك السحابي بنجاح!');
-        } catch (err) {
-          alert('خطأ في التسجيل: ' + err.message);
-        }
-      } else {
-        let users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-        if (users.some(u => u.email === email)) {
-          alert('هذا البريد الإلكتروني مسجل بالفعل!');
-          return;
-        }
-        const newUser = {
-          id: 'u-' + Date.now(),
-          name,
-          email,
-          password: btoa(password),
-          department: dept,
-          role: 'nurse',
-          active: true
-        };
-        users.push(newUser);
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
-        localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
-        enterApp(newUser);
-        showToast('🎉 تم إنشاء الحساب بنجاح!');
-      }
-    }
-
-    async function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const password = document.getElementById('loginPassword').value;
-
-      if (useCloud) {
-        try {
-          const cred = await fbAuth.signInWithEmailAndPassword(email, password);
-          const doc = await fbDb.collection('users').doc(cred.user.uid).get();
-          const userData = doc.exists ? doc.data() : { uid: cred.user.uid, name: email.split('@')[0], email, department: 'ICU', role: 'nurse', active: true };
-          if (userData.active === false) {
-            await fbAuth.signOut();
-            alert('تم إيقاف هذا الحساب من قِبل مدير النظام (Osama Basha).');
-            return;
-          }
-          enterApp(userData);
-        } catch (err) {
-          alert('بيانات الدخول غير صحيحة: ' + err.message);
-        }
-      } else {
-        const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-        const found = users.find(u => u.email === email && u.password === btoa(password));
-        if (!found) {
-          alert('البريد الإلكتروني أو كلمة المرور غير صحيحة.\n(حساب الأدمن الافتراضي: osama@admin.com / 123456)');
-          return;
-        }
-        if (found.active === false) {
-          alert('تم إيقاف هذا الحساب من قِبل مدير النظام.');
-          return;
-        }
-        localStorage.setItem(SESSION_KEY, JSON.stringify(found));
-        enterApp(found);
-      }
-    }
-
-    function enterApp(user) {
-      currentUser = user;
-      document.getElementById('authScreen').style.display = 'none';
-      document.getElementById('appShell').style.display = 'flex';
-      document.getElementById('currentUserDisplay').textContent = user.name;
-      document.getElementById('currentRoleBadge').textContent = user.role === 'admin' ? '👑 Admin' : '👩‍⚕️ Nurse';
-      document.getElementById('nurseName').value = user.name;
-      document.getElementById('department').value = user.department || 'ICU / الرعاية المركزة';
-
-      // Show Admin Tab ONLY for Admin (Osama Basha)
-      document.getElementById('tab-admin').style.display = user.role === 'admin' ? 'inline-block' : 'none';
-
-      loadAllData();
-    }
-
-    async function logoutUser() {
-      if (useCloud && fbAuth) await fbAuth.signOut();
-      localStorage.removeItem(SESSION_KEY);
-      currentUser = null;
-      document.getElementById('appShell').style.display = 'none';
-      document.getElementById('authScreen').style.display = 'flex';
-    }
-
-    // ========================================================
-    // DATA LAYER (CLOUD FIRESTORE OR LOCAL STORAGE)
-    // ========================================================
-    function loadAllData() {
-      if (useCloud) {
-        fbDb.collection('handovers').orderBy('timestamp', 'desc').onSnapshot(snap => {
-          cachedRecords = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          updateStats();
-          renderDatabase();
-        });
-        if (currentUser.role === 'admin') {
-          fbDb.collection('users').onSnapshot(snap => {
-            cachedUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderAdminUsers();
-          });
-        }
-      } else {
-        cachedRecords = JSON.parse(localStorage.getItem(RECORDS_KEY) || '[]');
-        cachedUsers = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-        updateStats();
-        renderDatabase();
-        if (currentUser.role === 'admin') renderAdminUsers();
-      }
-    }
-
-    async function saveToDatabase() {
-      const patient = document.getElementById('f_patient').value.trim();
-      if (!patient) {
-        showToast('⚠️ يرجى إدخال اسم المريض والتشخيص قبل الحفظ');
-        return;
-      }
-
-      const now = new Date();
-      const record = {
-        timestamp: now.toISOString(),
-        dateStr: now.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' }),
-        timeStr: now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
-        isoDate: now.toISOString().split('T')[0],
-        authorEmail: currentUser.email,
-        nurseName: document.getElementById('nurseName').value.trim() || currentUser.name,
-        department: document.getElementById('department').value.trim() || 'General Ward',
-        shift: document.getElementById('shiftType').value,
-        bed: document.getElementById('bedNumber').value.trim() || '-',
-        acuity: document.getElementById('acuityLevel').value,
-        patient: patient,
-        vitals: document.getElementById('f_vitals').value.trim(),
-        meds: document.getElementById('f_meds').value.trim(),
-        interventions: document.getElementById('f_interventions').value.trim(),
-        condition: document.getElementById('f_condition').value.trim(),
-        pending: document.getElementById('f_pending').value.trim(),
-        rawTranscript: document.getElementById('rawTranscript').value.trim()
-      };
-
-      if (useCloud) {
-        await fbDb.collection('handovers').add(record);
-      } else {
-        record.id = 'REC-' + Date.now();
-        cachedRecords.unshift(record);
-        localStorage.setItem(RECORDS_KEY, JSON.stringify(cachedRecords));
-        updateStats();
-        renderDatabase();
-      }
-      showToast('💾 تم حفظ التقرير في قاعدة البيانات بنجاح!');
-    }
-
-    // ========================================================
-    // BILINGUAL SPEECH-TO-TEXT & MEDICAL AI PARSER
-    // ========================================================
-    const medicalDictionary = [
-      [/نيمونيا|التهاب رئوي|بنيومونيا/gi, 'Pneumonia'],
-      [/دي كي إيه|دي كي ايه|حموضة الدم|غيبوبة سكر/gi, 'DKA (Diabetic Ketoacidosis)'],
-      [/سي إيه بي جي|قلب مفتوح/gi, 'Post-CABG'],
-      [/إم آي|جلطة في القلب/gi, 'MI (Myocardial Infarction)'],
-      [/سي إتش إف|فشل في عضلة القلب/gi, 'CHF'],
-      [/سي كي دي|فشل كلوي/gi, 'CKD'],
-      [/سي في إيه|جلطة في المخ/gi, 'CVA (Stroke)'],
-      [/سيبسيس|تسمم في الدم/gi, 'Sepsis'],
-      [/هايبرتنشن|ضغط مرتفع/gi, 'Hypertension'],
-      [/سيفترياكسون/gi, 'Ceftriaxone'],
-      [/فانكومايسين/gi, 'Vancomycin'],
-      [/ميروبينيم|ميرونيم/gi, 'Meropenem'],
-      [/باراسيتامول|بيرفالجان/gi, 'Paracetamol'],
-      [/لازيكس/gi, 'Lasix (Furosemide)'],
-      [/كليكسان/gi, 'Clexane'],
-      [/بانتوبرازول|كونترولوك|أوميبرازول/gi, 'Pantoprazole'],
-      [/إنسولين|أنسولين/gi, 'Insulin'],
-      [/نورمال سالين|محلول ملحي/gi, 'Normal Saline 0.9%'],
-      [/رينجر/gi, 'Ringer Lactate'],
-      [/سي بي سي|صورة دم/gi, 'CBC'],
-      [/إيه بي جي|غازات بالدم/gi, 'ABG'],
-      [/سي آر بي/gi, 'CRP'],
-      [/تروبونين/gi, 'Troponin'],
-      [/وظائف كلى/gi, 'Kidney Function'],
-      [/إلكترولايتس/gi, 'Serum Electrolytes'],
-      [/شيست إكس راي|أشعة على الصدر/gi, 'Chest X-Ray'],
-      [/إيكو/gi, 'Echocardiography'],
-      [/رسم قلب|إي سي جي/gi, 'ECG'],
-      [/كانيولا/gi, 'IV Cannula'],
-      [/قسطرة بولية/gi, 'Foley Catheter'],
-      [/غيار على الجرح/gi, 'Sterile Wound Dressing']
-    ];
-
-    function applyMedicalGlossary(text) {
-      let res = text;
-      medicalDictionary.forEach(([rx, rep]) => { res = res.replace(rx, rep); });
-      return res;
-    }
-
-    function toggleRecording() {
-      isRecording ? stopRecording() : startRecording();
-    }
-
-    function startRecording() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        alert('يرجى استخدام متصفح Google Chrome لتشغيل الميكروفون.');
-        return;
-      }
-      recognition = new SR();
-      recognition.lang = document.getElementById('voiceLang').value;
-      recognition.continuous = true;
-      recognition.interimResults = true;
-
-      const area = document.getElementById('rawTranscript');
-      let finalTxt = area.value ? area.value + ' ' : '';
-
-      recognition.onstart = () => {
-        isRecording = true;
-        document.getElementById('btnMic').classList.add('recording');
-        document.getElementById('micIcon').textContent = '⏹️';
-        document.getElementById('micText').textContent = 'إيقاف التسجيل...';
-        document.getElementById('micStatus').textContent = '🎙️ جاري الاستماع... تحدث بالعربي والإنجليزي';
-      };
-
-      recognition.onresult = (e) => {
-        let interim = '';
-        for (let i = e.resultIndex; i < e.results.length; ++i) {
-          if (e.results[i].isFinal) finalTxt += applyMedicalGlossary(e.results[i][0].transcript) + ' ';
-          else interim += e.results[i][0].transcript;
-        }
-        area.value = finalTxt + interim;
-      };
-
-      recognition.onerror = () => stopRecording();
-      recognition.onend = () => { if (isRecording) try { recognition.start(); } catch(e) { stopRecording(); } };
-      recognition.start();
-    }
-
-    function stopRecording() {
-      isRecording = false;
-      if (recognition) try { recognition.stop(); } catch(e) {}
-      document.getElementById('btnMic').classList.remove('recording');
-      document.getElementById('micIcon').textContent = '🎤';
-      document.getElementById('micText').textContent = 'ابدأ التحدث بالميكروفون';
-      document.getElementById('micStatus').textContent = '✅ تم إيقاف التسجيل.';
-    }
-
-    function loadSample(n) {
-      const s = {
-        1: "المريض محمود عبد الله 62 سنة محجوز بتشخيص Severe Pneumonia و Hypertension. الضغط 145/85 والنبض 98 والحرارة 38.4 والأكسجين 93% على 3 لتر Nasal Cannula. ماشي على Ceftriaxone 1g IV كل 12 ساعة و Paracetamol 1g IV ومحلول Normal Saline 0.9%. تم تركيب IV Cannula ومتابعة Intake & Output. حالة المريض واعي ومدرك لكن عنده نهجان بسيط. مطلوب الصبح سحب CBC و CRP و ABG وعمل Chest X-Ray.",
-        2: "الحالة سارة إبراهيم 29 سنة داخلة الطوارئ بتشخيص DKA. الضغط 105/65 والنبض 115 والحرارة 37.2 والأكسجين 98% وسكر الدم RBS 410 mg/dL. ماشية على Normal Saline 0.9% 1000 ml و Regular Insulin IV infusion. تم تركيب 2 IV Cannula و Foley Catheter. المريضة drowsy بس بتستجيب للكلام. مطلوب متابعة RBS كل ساعة وسحب ABG و Serum Electrolytes.",
-        3: "المريض عادل حسن 55 سنة Post-CABG. الضغط 120/75 والنبض 82 والحرارة 37.0 والأكسجين 97%. بياخد Clexane 40mg SC و Lasix 20mg IV و Pantoprazole 40mg IV. تم عمل Sterile Wound Dressing على جرح الصدر. حالة المريض مستقرة وواعي تماماً وبدون ألم. مطلوب صباحاً عمل ECG و Echocardiography وتحليل Troponin و Kidney Function."
-      };
-      document.getElementById('rawTranscript').value = s[n];
-      document.getElementById('acuityLevel').value = n === 2 ? 'Critical' : n === 1 ? 'Moderate' : 'Stable';
-      processHandover();
-    }
-
-    async function processHandover() {
-      const raw = document.getElementById('rawTranscript').value.trim();
-      if (!raw) { showToast('⚠️ اكتب أو سجل حالة المريض أولاً'); return; }
-      const clean = applyMedicalGlossary(raw);
-      document.getElementById('rawTranscript').value = clean;
-
-      const apiKey = localStorage.getItem(GEMINI_KEY);
-      if (apiKey) {
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `Extract nursing handover JSON with keys: patient, vitals, meds, interventions, condition, pending. Keep medical terms in English. Text: ${clean}` }] }],
-              generationConfig: { responseMimeType: 'application/json' }
-            })
-          });
-          if (res.ok) {
-            const d = await res.json();
-            fillReport(JSON.parse(d.candidates[0].content.parts[0].text));
-            showToast('✅ تم التنظيم عبر Gemini AI');
-            return;
-          }
-        } catch (e) {}
-      }
-
-      // Local Smart Parser
-      let nameMatch = clean.match(/(?:المريض|المريضة|الحالة|patient)\s+([^\d،,\.]+?)(?=\s+(?:\d+|عنده|عندها|محجوز|داخلة|بتشخيص|diagnosed|سنة))/i);
-      let ageMatch = clean.match(/(\d{1,3})\s*(?:سنة|عام|yrs)/i);
-      let diagMatch = clean.match(/(?:بتشخيص|تشخيص|diagnosis)\s*([^،,\.]+)/i);
-      let patientStr = (nameMatch ? nameMatch[1].trim() : '') + (ageMatch ? ` (${ageMatch[1]} yrs)` : '') + (diagMatch ? ` — ${diagMatch[1].trim()}` : '');
-      if (!patientStr) patientStr = clean.split(/[\.،\n]/)[0];
-
-      let vitals = [];
-      let bp = clean.match(/(?:الضغط|BP)\s*[:\-]?\s*(\d{2,3}\s*\/\s*\d{2,3})/i);
-      if (bp) vitals.push(`BP: ${bp[1]} mmHg`);
-      let hr = clean.match(/(?:النبض|HR)\s*[:\-]?\s*(\d{2,3})/i);
-      if (hr) vitals.push(`HR: ${hr[1]} bpm`);
-      let spo2 = clean.match(/(?:الأكسجين|SpO2)\s*[:\-]?\s*(\d{2,3})\s*%?/i);
-      if (spo2) vitals.push(`SpO2: ${spo2[1]}%`);
-      let temp = clean.match(/(?:الحرارة|Temp)\s*[:\-]?\s*(\d{2}(?:\.\d)?)/i);
-      if (temp) vitals.push(`Temp: ${temp[1]}°C`);
-      let rbs = clean.match(/(?:RBS|سكر الدم)\s*[:\-]?\s*(\d{2,3})/i);
-      if (rbs) vitals.push(`RBS: ${rbs[1]} mg/dL`);
-
-      let sents = clean.split(/[\.،\n]+/).map(x => x.trim()).filter(Boolean);
-      const meds = sents.filter(x => /Ceftriaxone|Vancomycin|Meropenem|Paracetamol|Lasix|Clexane|Pantoprazole|Insulin|Normal Saline|Ringer|IV|mg|ماشي على|بياخد|ماشية على|محلول/i.test(x));
-      const ints = sents.filter(x => /Cannula|Foley|Catheter|Nasal|Dressing|Intake|Output|تركيب|غيار|قسطرة/i.test(x));
-      const cond = sents.filter(x => /واعي|مدرك|مستقرة|نهجان|ألم|بدون ألم|drowsy|stable|Conscious/i.test(x));
-      const pend = sents.filter(x => /CBC|ABG|CRP|Troponin|Kidney|Electrolytes|X-Ray|Echo|ECG|مطلوب|سحب|تحليل|عمل/i.test(x));
-
-      fillReport({
-        patient: patientStr,
-        vitals: vitals.join(' | ') || 'Not specified',
-        meds: meds.map(m => '• ' + m).join('\n') || 'None mentioned',
-        interventions: ints.map(i => '• ' + i).join('\n') || 'Routine care',
-        condition: cond.join(' — ') || 'Stable',
-        pending: pend.map(p => '• ' + p).join('\n') || 'None pending'
-      });
-      showToast('✅ تم تنظيم التقرير بنجاح');
-    }
-
-    function fillReport(d) {
-      document.getElementById('f_patient').value = d.patient || '';
-      document.getElementById('f_vitals').value = d.vitals || '';
-      document.getElementById('f_meds').value = d.meds || '';
-      document.getElementById('f_interventions').value = d.interventions || '';
-      document.getElementById('f_condition').value = d.condition || '';
-      document.getElementById('f_pending').value = d.pending || '';
-    }
-
-    function clearForm() {
-      document.getElementById('rawTranscript').value = '';
-      ['f_patient', 'f_vitals', 'f_meds', 'f_interventions', 'f_condition', 'f_pending'].forEach(id => document.getElementById(id).value = '');
-    }
-
-    function copyReport() {
-      const txt = `AI NURSING HANDOVER REPORT (By Osama Basha)\nPatient: ${document.getElementById('f_patient').value}\nVitals: ${document.getElementById('f_vitals').value}\nMedications:\n${document.getElementById('f_meds').value}\nInterventions:\n${document.getElementById('f_interventions').value}\nCondition: ${document.getElementById('f_condition').value}\nPending:\n${document.getElementById('f_pending').value}`;
-      navigator.clipboard.writeText(txt);
-      showToast('📋 تم نسخ التقرير');
-    }
-
-    function printReport() {
-      document.getElementById('printMeta').textContent = `Dept: ${document.getElementById('department').value} | Bed: ${document.getElementById('bedNumber').value} | Nurse: ${document.getElementById('nurseName').value}`;
-      window.print();
-    }
-
-    // ========================================================
-    // DATABASE RENDER & ADMIN FULL CONTROL (EDIT / DELETE)
-    // ========================================================
-    function switchTab(tab) {
-      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-      document.getElementById('tab-' + tab).classList.add('active');
-      document.getElementById('view-' + tab).classList.add('active');
-      if (tab === 'database') renderDatabase();
-      if (tab === 'admin') renderAdminUsers();
-    }
-
-    function setFilter(f, btn) {
-      currentFilter = f;
-      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderDatabase();
-    }
-
-    function updateStats() {
-      const todayIso = new Date().toISOString().split('T')[0];
-      const uniquePatients = new Set(cachedRecords.map(r => (r.patient || '').split('—')[0].trim().toLowerCase()));
-      document.getElementById('db-count-badge').textContent = cachedRecords.length;
-      document.getElementById('stat-total').textContent = cachedRecords.length;
-      document.getElementById('stat-patients').textContent = uniquePatients.size;
-      document.getElementById('stat-today').textContent = cachedRecords.filter(r => r.isoDate === todayIso).length;
-      document.getElementById('stat-critical').textContent = cachedRecords.filter(r => r.acuity === 'Critical').length;
-    }
-
-    function renderDatabase() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const todayIso = new Date().toISOString().split('T')[0];
-      const isAdmin = currentUser && currentUser.role === 'admin';
-
-      const list = cachedRecords.filter(r => {
-        if (currentFilter === 'today' && r.isoDate !== todayIso) return false;
-        if (currentFilter === 'Critical' && r.acuity !== 'Critical') return false;
-        if (['Morning', 'Evening', 'Night'].includes(currentFilter) && !(r.shift || '').includes(currentFilter)) return false;
-        if (!q) return true;
-        return `${r.patient} ${r.vitals} ${r.meds} ${r.interventions} ${r.condition} ${r.pending} ${r.bed} ${r.nurseName}`.toLowerCase().includes(q);
-      });
-
-      const container = document.getElementById('historyList');
-      if (!list.length) {
-        container.innerHTML = `<div class="card" style="text-align:center;padding:40px;color:var(--text-muted);">📂 لا توجد تقارير مطابقة حالياً</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(rec => {
-        const canModify = isAdmin || (currentUser && rec.authorEmail === currentUser.email);
-        return `
-        <div class="history-card">
-          <div class="history-top">
-            <div>
-              <h4 style="color:var(--primary-dark);font-size:1.06rem;">🧑‍⚕️ ${esc(rec.patient)}</h4>
-              <div class="meta-tags">
-                <span class="tag">🛏️ ${esc(rec.bed)}</span>
-                <span class="tag">🏥 ${esc(rec.department)}</span>
-                <span class="tag">⏰ ${esc(rec.shift)}</span>
-                <span class="tag">👩‍⚕️ ${esc(rec.nurseName)}</span>
-                <span class="tag">📅 ${esc(rec.dateStr)} • ${esc(rec.timeStr)}</span>
-              </div>
-            </div>
-            <span class="acuity-badge acuity-${rec.acuity}">${rec.acuity}</span>
-          </div>
-
-          <div class="history-grid">
-            <div class="h-item"><strong>Vital Signs:</strong><span class="ltr" style="display:block;">${esc(rec.vitals)}</span></div>
-            <div class="h-item"><strong>Condition:</strong>${esc(rec.condition)}</div>
-            <div class="h-item"><strong>Medications:</strong><div style="white-space:pre-line;">${esc(rec.meds)}</div></div>
-            <div class="h-item"><strong>Interventions:</strong><div style="white-space:pre-line;">${esc(rec.interventions)}</div></div>
-            <div class="h-item" style="grid-column:1/-1;"><strong>Pending Investigations:</strong><div style="white-space:pre-line;">${esc(rec.pending)}</div></div>
-          </div>
-
-          <div class="history-actions">
-            <button class="btn btn-primary btn-sm" onclick="followUpCase('${rec.id}')">➕ استكمال للشيفت التالي</button>
-            ${canModify ? `<button class="btn btn-outline btn-sm" onclick="openEditRecord('${rec.id}')">✏️ تعديل التقرير</button>` : ''}
-            ${canModify ? `<button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteRecord('${rec.id}')">🗑️ حذف</button>` : ''}
-          </div>
-        </div>`;
-      }).join('');
-    }
-
-    function followUpCase(id) {
-      const rec = cachedRecords.find(r => r.id === id);
-      if (!rec) return;
-      document.getElementById('bedNumber').value = rec.bed;
-      document.getElementById('department').value = rec.department;
-      document.getElementById('acuityLevel').value = rec.acuity;
-      document.getElementById('f_patient').value = rec.patient;
-      document.getElementById('f_meds').value = rec.meds;
-      document.getElementById('f_interventions').value = rec.interventions;
-      document.getElementById('rawTranscript').value = '';
-      switchTab('handover');
-      showToast('➕ تم تحميل بيانات المريض لمتابعة الشيفت');
-    }
-
-    function openEditRecord(id) {
-      const rec = cachedRecords.find(r => r.id === id);
-      if (!rec) return;
-      document.getElementById('editRecId').value = rec.id;
-      document.getElementById('editPatient').value = rec.patient;
-      document.getElementById('editAcuity').value = rec.acuity;
-      document.getElementById('editVitals').value = rec.vitals;
-      document.getElementById('editMeds').value = rec.meds;
-      document.getElementById('editInterventions').value = rec.interventions;
-      document.getElementById('editCondition').value = rec.condition;
-      document.getElementById('editPending').value = rec.pending;
-      document.getElementById('editRecordModal').classList.add('open');
-    }
-
-    async function submitEditRecord() {
-      const id = document.getElementById('editRecId').value;
-      const updates = {
-        patient: document.getElementById('editPatient').value.trim(),
-        acuity: document.getElementById('editAcuity').value,
-        vitals: document.getElementById('editVitals').value.trim(),
-        meds: document.getElementById('editMeds').value.trim(),
-        interventions: document.getElementById('editInterventions').value.trim(),
-        condition: document.getElementById('editCondition').value.trim(),
-        pending: document.getElementById('editPending').value.trim()
-      };
-
-      if (useCloud) {
-        await fbDb.collection('handovers').doc(id).update(updates);
-      } else {
-        const idx = cachedRecords.findIndex(r => r.id === id);
-        if (idx !== -1) {
-          cachedRecords[idx] = { ...cachedRecords[idx], ...updates };
-          localStorage.setItem(RECORDS_KEY, JSON.stringify(cachedRecords));
-          renderDatabase();
-        }
-      }
-      closeModal('editRecordModal');
-      showToast('✅ تم تعديل التقرير بنجاح');
-    }
-
-    async function deleteRecord(id) {
-      if (!confirm('هل أنت متأكد من حذف هذا التقرير نهائياً؟')) return;
-      if (useCloud) {
-        await fbDb.collection('handovers').doc(id).delete();
-      } else {
-        cachedRecords = cachedRecords.filter(r => r.id !== id);
-        localStorage.setItem(RECORDS_KEY, JSON.stringify(cachedRecords));
-        updateStats();
-        renderDatabase();
-      }
-      showToast('🗑️ تم حذف التقرير');
-    }
-
-    // ========================================================
-    // ADMIN USER MANAGEMENT
-    // ========================================================
-    function renderAdminUsers() {
-      document.getElementById('usersCount').textContent = cachedUsers.length;
-      const tbody = document.getElementById('adminUsersTable');
-      tbody.innerHTML = cachedUsers.map(u => `
-        <tr>
-          <td><strong>${esc(u.name)}</strong></td>
-          <td class="ltr">${esc(u.email)}</td>
-          <td>${esc(u.department || '-')}</td>
-          <td>${u.role === 'admin' ? '👑 Admin' : '👩‍⚕️ Nurse'}</td>
-          <td>${u.active !== false ? '<span style="color:var(--success);font-weight:700;">نشط</span>' : '<span style="color:var(--danger);font-weight:700;">موقوف</span>'}</td>
-          <td style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${u.email !== currentUser.email ? `
-              <button class="btn btn-outline btn-sm" onclick="toggleUserRole('${u.id}', '${u.role}')">
-                ${u.role === 'admin' ? 'تحويل لممرض' : 'ترقية لأدمن'}
-              </button>
-              <button class="btn btn-outline btn-sm" onclick="toggleUserActive('${u.id}', ${u.active !== false})">
-                ${u.active !== false ? 'إيقاف الحساب' : 'تفعيل الحساب'}
-              </button>
-            ` : '<span style="color:var(--text-muted);font-size:0.8rem;">حسابك الحالي</span>'}
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    async function toggleUserRole(id, currentRole) {
-      const nextRole = currentRole === 'admin' ? 'nurse' : 'admin';
-      if (useCloud) {
-        await fbDb.collection('users').doc(id).update({ role: nextRole });
-      } else {
-        const idx = cachedUsers.findIndex(u => u.id === id);
-        if (idx !== -1) {
-          cachedUsers[idx].role = nextRole;
-          localStorage.setItem(USERS_KEY, JSON.stringify(cachedUsers));
-          renderAdminUsers();
-        }
-      }
-      showToast('✅ تم تحديث صلاحية المستخدم');
-    }
-
-    async function toggleUserActive(id, isActive) {
-      if (useCloud) {
-        await fbDb.collection('users').doc(id).update({ active: !isActive });
-      } else {
-        const idx = cachedUsers.findIndex(u => u.id === id);
-        if (idx !== -1) {
-          cachedUsers[idx].active = !isActive;
-          localStorage.setItem(USERS_KEY, JSON.stringify(cachedUsers));
-          renderAdminUsers();
-        }
-      }
-      showToast('✅ تم تحديث حالة الحساب');
-    }
-
-    function exportCSV() {
-      if (!cachedRecords.length) { showToast('⚠️ لا توجد بيانات'); return; }
-      const headers = ['Date', 'Time', 'Dept', 'Bed', 'Shift', 'Nurse', 'Acuity', 'Patient', 'Vitals', 'Medications', 'Interventions', 'Condition', 'Pending'];
-      const rows = cachedRecords.map(r => [r.dateStr, r.timeStr, r.department, r.bed, r.shift, r.nurseName, r.acuity, r.patient, r.vitals, r.meds, r.interventions, r.condition, r.pending]
-        .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-      const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Handover_DB_OsamaBasha.csv';
-      a.click();
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(cachedRecords, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Handover_Backup_OsamaBasha.json';
-      a.click();
-    }
-
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
-    }
-
-    // ========================================================
-    // BOOTSTRAP
-    // ========================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      const cloudReady = initCloudIfConfigured();
-      if (cloudReady) {
-        fbAuth.onAuthStateChanged(async (user) => {
-          if (user) {
-            const doc = await fbDb.collection('users').doc(user.uid).get();
-            const uData = doc.exists ? doc.data() : { uid: user.uid, name: user.email.split('@')[0], email: user.email, role: 'nurse', active: true };
-            enterApp(uData);
-          }
-        });
-      } else {
-        ensureDefaultAdmin();
-        const savedSession = localStorage.getItem(SESSION_KEY);
-        if (savedSession) {
-          enterApp(JSON.parse(savedSession));
-        }
-      }
-    });
-  </script>
+</section>
+</main>
+</div>
+
+<div class="mo" id="em"><div class="mb">
+  <h3 style="margin-bottom:10px">✏️ تعديل التقرير</h3><input type="hidden" id="eId">
+  <div class="fg"><label>المريض والتشخيص</label><input id="eP" class="in"></div>
+  <div class="fg"><label>التصنيف</label><select id="eA" class="in"><option>Stable</option><option>Moderate</option><option>Critical</option></select></div>
+  <div class="fg"><label>العلامات الحيوية</label><input id="eV" class="in ltr"></div>
+  <div class="fg"><label>الأدوية</label><textarea id="eM" class="in"></textarea></div>
+  <div class="fg"><label>التدخلات</label><textarea id="eI" class="in"></textarea></div>
+  <div class="fg"><label>الحالة</label><input id="eC" class="in"></div>
+  <div class="fg"><label>الفحوصات</label><textarea id="eN" class="in"></textarea></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" onclick="$('em').classList.remove('on')">إلغاء</button><button class="btn s" onclick="saveEdit()">حفظ التعديلات</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const CFG={apiKey:"AIzaSyDpIZR779WLqpqFrXyWFyaECOPfESdAWk8",authDomain:"nursing-handover-f7cc5.firebaseapp.com",projectId:"nursing-handover-f7cc5",storageBucket:"nursing-handover-f7cc5.firebasestorage.app",messagingSenderId:"542691781499",appId:"1:542691781499:web:109d9e0a36df597620ebde"};
+const ADMIN_EMAIL='am9711305@gmail.com';
+firebase.initializeApp(CFG);
+const auth=firebase.auth(),db=firebase.firestore();
+let me=null,users=[],recs={},unsubs=[],pending=null,flt='all',rec=null,recOn=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const isAdmin=()=>me&&(me.role==='admin'||me.email===ADMIN_EMAIL);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000)}
+function errMsg(e){const c=e.code||'';
+ if(c.includes('email-already'))return 'هذا البريد مسجل بالفعل، جرّب تسجيل الدخول.';
+ if(c.includes('weak-password'))return 'كلمة المرور ضعيفة، استخدم 6 أحرف على الأقل.';
+ if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'البريد أو كلمة المرور غير صحيحة.';
+ if(c.includes('permission'))return 'لا توجد صلاحية لهذا الإجراء. راجع قواعد Firebase.';
+ return e.message}
+function mode(m){$('tL').classList.toggle('on',m==='l');$('tR').classList.toggle('on',m==='r');$('fL').style.display=m==='l'?'block':'none';$('fR').style.display=m==='r'?'block':'none'}
+
+async function doRegister(e){e.preventDefault();
+ pending={name:$('rN').value.trim(),dept:$('rD').value.trim()};
+ try{await auth.createUserWithEmailAndPassword($('rE').value.trim().toLowerCase(),$('rP').value)}
+ catch(err){pending=null;alert(errMsg(err))}}
+async function doLogin(e){e.preventDefault();
+ try{await auth.signInWithEmailAndPassword($('lE').value.trim().toLowerCase(),$('lP').value)}
+ catch(err){alert(errMsg(err))}}
+
+auth.onAuthStateChanged(async u=>{
+ unsubs.forEach(f=>f());unsubs=[];recs={};users=[];me=null;
+ if(!u){$('app').style.display='none';$('auth').style.display='flex';return}
+ try{
+  const ref=db.collection('users').doc(u.uid),s=await ref.get();let p;
+  const em=(u.email||'').toLowerCase();
+  if(s.exists)p=s.data();
+  else{p={uid:u.uid,name:pending?pending.name:em.split('@')[0],email:em,department:pending?pending.dept:'ICU / الرعاية المركزة',role:em===ADMIN_EMAIL?'admin':'nurse',active:true,createdAt:new Date().toISOString()};await ref.set(p)}
+  pending=null;p.uid=u.uid;
+  if(em===ADMIN_EMAIL&&p.role!=='admin'){p.role='admin';ref.update({role:'admin'}).catch(()=>{})}
+  if(p.active===false&&em!==ADMIN_EMAIL){await auth.signOut();alert('تم إيقاف هذا الحساب من مدير النظام.');return}
+  start(p)
+ }catch(err){alert('تعذر تحميل الحساب: '+errMsg(err));auth.signOut()}
+});
+
+function start(p){
+ me=p;$('auth').style.display='none';$('app').style.display='block';
+ $('uName').textContent=p.name;$('uRole').textContent=isAdmin()?'👑 Admin':'👩‍⚕️ Nurse';
+ $('nurse').value=p.name;$('dept').value=p.department||'';
+ $('n-a').style.display=isAdmin()?'inline-block':'none';
+ const col=db.collection('handovers'),er=e=>{console.error(e);toast('تعذر تحميل التقارير')};
+ const up=s=>{s.docChanges().forEach(c=>{if(c.type==='removed')delete recs[c.doc.id];else recs[c.doc.id]={id:c.doc.id,...c.doc.data()}});draw()};
+ if(isAdmin())unsubs.push(col.onSnapshot(up,er));
+ else{unsubs.push(col.where('fromUid','==',p.uid).onSnapshot(up,er));unsubs.push(col.where('toUid','==',p.uid).onSnapshot(up,er))}
+ unsubs.push(db.collection('users').onSnapshot(s=>{users=s.docs.map(d=>({...d.data(),uid:d.id}));fillTo();drawUsers()},er));
+ draw()}
+
+function fillTo(){const sel=$('toUid'),cur=sel.value;
+ sel.innerHTML='<option value="">— اختر الممرض/ة المستلِم —</option>'+users.filter(u=>u.uid!==me.uid&&u.active!==false).map(u=>`<option value="${esc(u.uid)}">${esc(u.name)} (${esc(u.department||'')})</option>`).join('');
+ sel.value=cur}
+
+function tab(t){['h','d','a'].forEach(k=>{$('n-'+k).classList.toggle('on',k===t);$('s-'+k).classList.toggle('on',k===t)});if(t==='d')draw()}
+function setF(f,b){flt=f;document.querySelectorAll('.pills button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()}
+
+async function save(){
+ const patient=$('f_patient').value.trim(),to=$('toUid').value;
+ if(!patient){toast('⚠️ اكتب اسم المريض والتشخيص');return}
+ if(!to){toast('⚠️ اختر الممرض/ة المستلِم');return}
+ const tu=users.find(u=>u.uid===to),n=new Date();
+ const r={timestamp:n.toISOString(),isoDate:n.toISOString().slice(0,10),dateStr:n.toLocaleDateString('ar-EG'),timeStr:n.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),
+  fromUid:me.uid,fromName:me.name,toUid:to,toName:tu?tu.name:'',department:$('dept').value.trim(),shift:$('shift').value,bed:$('bed').value.trim()||'-',acuity:$('acuity').value,
+  patient,vitals:$('f_vitals').value.trim(),meds:$('f_meds').value.trim(),interventions:$('f_interventions').value.trim(),condition:$('f_condition').value.trim(),pending:$('f_pending').value.trim()};
+ try{await db.collection('handovers').add(r);toast('✅ تم الحفظ وتسليم الحالة');clearForm();$('toUid').value=''}
+ catch(e){alert('تعذر الحفظ: '+errMsg(e))}}
+
+function draw(){
+ if(!me)return;
+ const all=Object.values(recs).sort((a,b)=>(b.timestamp||'').localeCompare(a.timestamp||''));
+ $('cnt').textContent=all.length;
+ const q=$('q').value.trim().toLowerCase(),td=new Date().toISOString().slice(0,10);
+ const l=all.filter(r=>{if(flt==='today'&&r.isoDate!==td)return false;if(flt==='Critical'&&r.acuity!=='Critical')return false;
+  return !q||[r.patient,r.vitals,r.meds,r.interventions,r.condition,r.pending,r.bed,r.fromName,r.toName].join(' ').toLowerCase().includes(q)});
+ $('list').innerHTML=l.length?l.map(r=>{const own=isAdmin()||r.fromUid===me.uid;
+  return `<div class="hc"><div class="top"><div><b style="color:var(--pd)">🧑‍⚕️ ${esc(r.patient)}</b>
+  <div class="tg"><span>🛏️ ${esc(r.bed)}</span><span>🏥 ${esc(r.department)}</span><span>⏰ ${esc(r.shift)}</span><span>📤 من: ${esc(r.fromName)}</span><span>📥 إلى: ${esc(r.toName)}</span><span>📅 ${esc(r.dateStr)} ${esc(r.timeStr)}</span></div></div>
+  <span class="bd ${esc(r.acuity)}">${esc(r.acuity)}</span></div>
+  <div class="hg"><div><b>Vital Signs</b><span class="ltr" style="display:block">${esc(r.vitals)}</span></div><div><b>Condition</b>${esc(r.condition)}</div><div><b>Medications</b>${esc(r.meds)}</div><div><b>Interventions</b>${esc(r.interventions)}</div><div style="grid-column:1/-1"><b>Pending</b>${esc(r.pending)}</div></div>
+  <div class="row"><button class="btn p sm" onclick="follow('${r.id}')">➕ استكمال للشيفت التالي</button>
+  ${own?`<button class="btn o sm" onclick="openEdit('${r.id}')">✏️ تعديل</button>`:''}
+  ${isAdmin()?`<button class="btn o sm" style="color:var(--r)" onclick="del('${r.id}')">🗑️ حذف</button>`:''}</div></div>`}).join(''):'<div class="card empty">📂 مفيش تقارير هنا لسه</div>'}
+
+function follow(id){const r=recs[id];if(!r)return;
+ $('bed').value=r.bed;$('dept').value=r.department;$('acuity').value=r.acuity;$('f_patient').value=r.patient;$('f_meds').value=r.meds;$('f_interventions').value=r.interventions;$('raw').value='';
+ tab('h');toast('➕ تم تحميل بيانات المريض')}
+function openEdit(id){const r=recs[id];if(!r)return;
+ $('eId').value=id;$('eP').value=r.patient;$('eA').value=r.acuity;$('eV').value=r.vitals;$('eM').value=r.meds;$('eI').value=r.interventions;$('eC').value=r.condition;$('eN').value=r.pending;$('em').classList.add('on')}
+async function saveEdit(){
+ try{await db.collection('handovers').doc($('eId').value).update({patient:$('eP').value.trim(),acuity:$('eA').value,vitals:$('eV').value.trim(),meds:$('eM').value.trim(),interventions:$('eI').value.trim(),condition:$('eC').value.trim(),pending:$('eN').value.trim()});
+  const id=$('eId').value;Object.assign(recs[id],{patient:$('eP').value.trim(),acuity:$('eA').value,vitals:$('eV').value.trim(),meds:$('eM').value.trim(),interventions:$('eI').value.trim(),condition:$('eC').value.trim(),pending:$('eN').value.trim()});
+  $('em').classList.remove('on');draw();toast('✅ تم التعديل')}catch(e){alert(errMsg(e))}}
+async function del(id){if(!confirm('حذف هذا التقرير نهائيًا؟'))return;
+ try{await db.collection('handovers').doc(id).delete();delete recs[id];draw();toast('🗑️ تم الحذف')}catch(e){alert(errMsg(e))}}
+
+function drawUsers(){if(!isAdmin())return;
+ $('ut').innerHTML=users.map(u=>`<tr><td><b>${esc(u.name)}</b></td><td class="ltr">${esc(u.email)}</td><td>${esc(u.department||'-')}</td><td>${u.role==='admin'?'👑 Admin':'👩‍⚕️ Nurse'}</td>
+ <td style="font-weight:700;color:${u.active===false?'var(--r)':'var(--g)'}">${u.active===false?'موقوف':'نشط'}</td>
+ <td>${u.uid===me.uid?'<small>حسابك</small>':`<button class="btn o sm" onclick="setU('${u.uid}','role','${u.role==='admin'?'nurse':'admin'}')">${u.role==='admin'?'تحويل لممرض':'ترقية لأدمن'}</button> <button class="btn o sm" onclick="setU('${u.uid}','active',${u.active===false})">${u.active===false?'تفعيل':'إيقاف'}</button>`}</td></tr>`).join('')}
+async function setU(id,k,v){try{await db.collection('users').doc(id).update({[k]:v});toast('✅ تم التحديث')}catch(e){alert(errMsg(e))}}
+
+/* ---- Voice + smart organizer ---- */
+const GL=[[/نيمونيا|التهاب رئوي/g,'Pneumonia'],[/دي كي إيه|دي كي ايه/g,'DKA'],[/سي إيه بي جي/g,'Post-CABG'],[/سيفترياكسون/g,'Ceftriaxone'],[/فانكومايسين/g,'Vancomycin'],[/باراسيتامول|بيرفالجان/g,'Paracetamol'],[/لازيكس/g,'Lasix'],[/كليكسان/g,'Clexane'],[/بانتوبرازول|كونترولوك/g,'Pantoprazole'],[/إنسولين|أنسولين/g,'Insulin'],[/نورمال سالين|محلول ملحي/g,'Normal Saline 0.9%'],[/سي بي سي|صورة دم/g,'CBC'],[/إيه بي جي/g,'ABG'],[/سي آر بي/g,'CRP'],[/تروبونين/g,'Troponin'],[/إيكو/g,'Echocardiography'],[/رسم قلب/g,'ECG'],[/كانيولا/g,'IV Cannula'],[/قسطرة بولية/g,'Foley Catheter']];
+const gloss=t=>GL.reduce((s,[r,v])=>s.replace(r,v),t);
+function toggleRec(){recOn?stopRec():startRec()}
+function startRec(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('استخدم متصفح Google Chrome لتشغيل الميكروفون.');return}
+ rec=new SR();rec.lang=$('lang').value;rec.continuous=true;rec.interimResults=true;
+ const a=$('raw');let fin=a.value?a.value+' ':'';
+ rec.onstart=()=>{recOn=true;$('bm').classList.add('rec');$('bm').textContent='⏹️ إيقاف التسجيل';$('ms').textContent='🎙️ جاري الاستماع...'};
+ rec.onresult=e=>{let i2='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=gloss(e.results[i][0].transcript)+' ';else i2+=e.results[i][0].transcript}a.value=fin+i2};
+ rec.onerror=()=>stopRec();rec.onend=()=>{if(recOn)try{rec.start()}catch(x){stopRec()}};
+ rec.start()}
+function stopRec(){recOn=false;if(rec)try{rec.stop()}catch(x){}$('bm').classList.remove('rec');$('bm').textContent='🎤 ابدأ التحدث';$('ms').textContent='✅ تم إيقاف التسجيل'}
+
+function organize(){
+ const raw=$('raw').value.trim();if(!raw){toast('⚠️ سجّل أو اكتب حالة المريض أولًا');return}
+ const c=gloss(raw);$('raw').value=c;
+ const nm=c.match(/(?:المريض|المريضة|الحالة)\s+([^\d،,\.]+?)(?=\s+(?:\d+|عنده|عندها|محجوز|داخلة|بتشخيص|سنة))/),ag=c.match(/(\d{1,3})\s*(?:سنة|عام)/),dg=c.match(/(?:بتشخيص|تشخيص)\s*([^،,\.]+)/);
+ let pt=(nm?nm[1].trim():'')+(ag?` (${ag[1]} yrs)`:'')+(dg?` — ${dg[1].trim()}`:'');if(!pt)pt=c.split(/[\.،\n]/)[0];
+ const v=[],g=(rx,f)=>{const m=c.match(rx);if(m)v.push(f(m))};
+ g(/(?:الضغط|BP)\s*[:\-]?\s*(\d{2,3}\s*\/\s*\d{2,3})/i,m=>`BP: ${m[1]}`);g(/(?:النبض|HR)\s*[:\-]?\s*(\d{2,3})/i,m=>`HR: ${m[1]}`);
+ g(/(?:الأكسجين|SpO2)\s*[:\-]?\s*(\d{2,3})/i,m=>`SpO2: ${m[1]}%`);g(/(?:الحرارة|Temp)\s*[:\-]?\s*(\d{2}(?:\.\d)?)/i,m=>`Temp: ${m[1]}°C`);g(/(?:RBS|سكر الدم)\s*[:\-]?\s*(\d{2,3})/i,m=>`RBS: ${m[1]}`);
+ const s=c.split(/[\.،\n]+/).map(x=>x.trim()).filter(Boolean),pick=rx=>s.filter(x=>rx.test(x)).map(x=>'• '+x).join('\n');
+ $('f_patient').value=pt;$('f_vitals').value=v.join(' | ')||'Not specified';
+ $('f_meds').value=pick(/Ceftriaxone|Vancomycin|Paracetamol|Lasix|Clexane|Pantoprazole|Insulin|Saline|IV|mg|ماشي على|بياخد|ماشية على|محلول/i)||'None mentioned';
+ $('f_interventions').value=pick(/Cannula|Foley|Catheter|Dressing|Intake|تركيب|غيار|قسطرة/i)||'Routine care';
+ $('f_condition').value=s.filter(x=>/واعي|مدرك|مستقرة|نهجان|ألم|drowsy|stable/i.test(x)).join(' — ')||'Stable';
+ $('f_pending').value=pick(/CBC|ABG|CRP|Troponin|Kidney|Electrolytes|X-Ray|Echo|ECG|مطلوب|سحب|تحليل/i)||'None pending';
+ toast('✅ تم تنظيم التقرير')}
+function clearForm(){$('raw').value='';['f_patient','f_vitals','f_meds','f_interventions','f_condition','f_pending'].forEach(i=>$(i).value='')}
+function copyRep(){navigator.clipboard.writeText(`AI NURSING HANDOVER REPORT\nPatient: ${$('f_patient').value}\nVitals: ${$('f_vitals').value}\nMedications:\n${$('f_meds').value}\nInterventions:\n${$('f_interventions').value}\nCondition: ${$('f_condition').value}\nPending:\n${$('f_pending').value}`);toast('📋 تم النسخ')}
+</script>
 </body>
 </html>
