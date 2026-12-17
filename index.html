@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Nursing Handover System | By Osama Basha</title>
+<title>AI Nursing Handover System | الدفعة 17 تمريض دمنهور</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--p:#0b2447;--g:#b08d3c;--bg:#f6f5f1;--b:#d8d4c8;--m:#5b6475;--r:#b42318;--y:#b54708;--ok:#067647}
@@ -84,7 +84,7 @@ body.dk{--bg:#0f172a;color:#e5e7eb}body.dk .card,body.dk .hc,body.dk .box,body.d
 <body>
 
 <div id="auth"><div class="box">
-  <div class="logo"><img src="logo.jpg" alt="" style="max-width:100%;height:84px;object-fit:contain;margin-bottom:8px" onerror="this.style.display='none'"><h1>AI Nursing Handover System</h1><p>Developed By Osama Basha | بوابة الدخول الآمنة للتمريض</p></div>
+  <div class="logo"><img src="logo.jpg" alt="" style="max-width:100%;height:84px;object-fit:contain;margin-bottom:8px" onerror="this.style.display='none'"><h1>AI Nursing Handover System</h1><p>تطوير: الدفعة 17 تمريض دمنهور | بوابة الدخول الآمنة للتمريض</p></div>
   <div class="tabs"><button id="tL" class="on" onclick="mode('l')">تسجيل الدخول</button><button id="tR" onclick="mode('r')">إنشاء حساب</button></div>
   <form id="fL" onsubmit="doLogin(event)">
     <div class="fg"><label>البريد الإلكتروني</label><input id="lE" type="email" class="in ltr" required></div>
@@ -110,7 +110,7 @@ body.dk{--bg:#0f172a;color:#e5e7eb}body.dk .card,body.dk .hc,body.dk .box,body.d
 
 <div id="app">
 <header><div class="hin">
-  <div style="display:flex;align-items:center;gap:10px"><span style="background:#fff;border-radius:10px;padding:3px 8px;display:inline-flex"><img src="logo.jpg" alt="" style="height:34px" onerror="this.parentNode.style.display='none'"></span><div><h1>AI Nursing Handover System</h1><small>Developed By Osama Basha</small></div></div>
+  <div style="display:flex;align-items:center;gap:10px"><span style="background:#fff;border-radius:10px;padding:3px 8px;display:inline-flex"><img src="logo.jpg" alt="" style="height:34px" onerror="this.parentNode.style.display='none'"></span><div><h1>AI Nursing Handover System</h1><small>تطوير: الدفعة 17 تمريض دمنهور</small></div></div>
   <div class="nav">
     <button id="n-h" class="on" onclick="tab('h')">تسليم جديد</button>
     <button id="n-d" onclick="tab('d')">الأرشيف (<span id="cnt">0</span>)</button>
@@ -191,7 +191,7 @@ body.dk{--bg:#0f172a;color:#e5e7eb}body.dk .card,body.dk .hc,body.dk .box,body.d
     <div class="tw"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="ut"></tbody></table></div>
   </div>
 </section>
-</main>
+<div style="text-align:center;margin:18px 0 28px"><button class="btn o sm" onclick="team()">Our Team</button></div></main>
 </div>
 
 <div class="mo" id="em"><div class="mb">
@@ -205,7 +205,7 @@ body.dk{--bg:#0f172a;color:#e5e7eb}body.dk .card,body.dk .hc,body.dk .box,body.d
   <div class="fg"><label>الفحوصات</label><textarea id="eN" class="in"></textarea></div>
   <div class="row" style="justify-content:flex-end"><button class="btn" onclick="$('em').classList.remove('on')">إلغاء</button><button class="btn p" onclick="saveEdit()">حفظ</button></div>
 </div></div>
-<div class="toast" id="toast"></div>
+<div class="mo" id="tm"><div class="mb" style="text-align:center"><h3 class="ttl" style="margin-bottom:4px">Our Team</h3><p style="margin-bottom:12px;font-weight:700">تحت إشراف د. ميرفت نعمان</p><div id="tl" style="line-height:2"></div><button class="btn p blk" style="margin-top:12px" onclick="$('tm').classList.remove('on')">إغلاق</button></div></div><div class="toast" id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -376,7 +376,415 @@ async function setU(id,k,v){try{await db.collection('users').doc(id).update({[k]
 
 /* الصوت: جملة واحدة في كل مرة لمنع التكرار */
 const GL=[[/نيمونيا|التهاب رئوي/g,'Pneumonia'],[/دي كي إيه|دي كي ايه/g,'DKA'],[/سيفترياكسون/g,'Ceftriaxone'],[/فانكومايسين/g,'Vancomycin'],[/باراسيتامول|بيرفالجان/g,'Paracetamol'],[/لازيكس/g,'Lasix'],[/كليكسان/g,'Clexane'],[/بانتوبرازول|كونترولوك/g,'Pantoprazole'],[/إنسولين|أنسولين/g,'Insulin'],[/نورمال سالين|محلول ملحي/g,'Normal Saline 0.9%'],[/سي بي سي|صورة دم/g,'CBC'],[/إيه بي جي/g,'ABG'],[/سي آر بي/g,'CRP'],[/تروبونين/g,'Troponin'],[/إيكو/g,'Echocardiography'],[/رسم قلب/g,'ECG'],[/كانيولا/g,'IV Cannula'],[/قسطرة بولية/g,'Foley Catheter']];
-const gloss=t=>GL.reduce((s,[r,v])=>s.replace(r,v),t);
+const tol=s=>s.replace(/ /g,'\\s+').replace(/ا/g,'[اأإآ]').replace(/[يى]/g,'[يى]').replace(/[ةه]/g,'[ةه]');
+const mk=t=>t.trim().split('\n').filter(l=>l.includes('=')).map(l=>{const i=l.lastIndexOf('=');return [new RegExp('(?<![\\u0600-\\u06FF])(?:ال|بال|لل|وال|و|ب|ل)?(?:'+tol(l.slice(0,i))+')(?![\\u0600-\\u06FF])','g'),l.slice(i+1)]});
+const GP=mk(`قلبت المريض (?:على )?(?:الجنب )?(?:ال)?يمين|غيرت وضع المريض لليمين=Patient repositioned to right lateral position
+قلبت المريض (?:على )?(?:الجنب )?(?:ال)?(?:شمال|يسار)|غيرت وضع المريض للشمال=Patient repositioned to left lateral position
+قلبت المريض|غيرت وضع المريض|غيرت وضعية المريض=Patient repositioned (pressure-injury prevention)
+ركبت كانيولا|ركبنا كانيولا|تركيب كانيولا=IV cannula inserted
+غيرت الكانيولا|غيرنا الكانيولا=IV cannula changed
+ركبت فولي|ركبت قسطرة بولية|ركبنا فولي=Foley catheter inserted
+ركبت رايل|ركبت انبوبة رايل|رايل تيوب|ريلز تيوب=Ryle's tube (NGT) inserted
+شفطت المريض|عملت شفط|سكشن=Suction performed
+غيار على الجرح|غيار جرح|غيرت على الجرح=Wound dressing done
+قست العلامات الحيوية|اخدت العلامات الحيوية|سجلت العلامات الحيوية=Vital signs measured
+قست السكر|قست الشوجر|قست البلد شوجر=Blood glucose measured
+نازال كانيولا|اكسجين بالنازال=Oxygen via nasal cannula
+ركبت ماسك|ماسك اكسجين|قناع اكسجين=Oxygen mask applied
+نيبولايزر|نبولايزر|عملت بخار=Nebulizer given
+رفعت راس السرير|رفعت الراس=Head of bed elevated
+ماوث كير|عناية بالفم=Mouth care
+انتيك اند اوتبوت|انتيك اوتبوت=Intake and Output monitoring
+علقت محلول|علقنا محلول=IV fluid started:`);
+const GZ=mk(`هيبرتنشن|هايبرتنشن|ارتفاع ضغط الدم|ضغط عالي=Hypertension
+هايبوتنشن|هبوط الضغط|هبوط في الضغط=Hypotension
+دياباتيس|دايابيتس|مرض السكر|السكري=Diabetes Mellitus
+هيبوجلايسيميا|هايبوجلايسيميا|هبوط السكر=Hypoglycemia
+هيبرجلايسيميا|هايبرجلايسيميا|ارتفاع السكر=Hyperglycemia
+ازما|اسما|الربو=Asthma
+سي او بي دي|كوبد=COPD
+ام اي|جلطة القلب|جلطة في القلب|احتشاء=MI (Myocardial Infarction)
+سي اتش اف|فشل القلب|فشل عضلة القلب=CHF
+اتريال فيبريليشن|ايه فيب=Atrial Fibrillation
+ستروك|سكتة دماغية|جلطة المخ|جلطة في المخ|سي في ايه=CVA (Stroke)
+سيبسيس|تسمم الدم|تسمم دموي=Sepsis
+سيبتك شوك|صدمة تسممية=Septic shock
+دي في تي|جلطة الساق|جلطة الوريد العميق=DVT
+انسداد رئوي|جلطة الرئة=Pulmonary Embolism
+اكيوت رينال فيلير|فشل كلوي حاد|اي كيه اي=AKI
+سي كيه دي|فشل كلوي مزمن|فشل كلوي=CKD
+يو تي اي|التهاب مسالك بولية|التهاب المسالك البولية=UTI
+نزيف هضمي|نزيف في المعدة|جي اي بليدينج=GI Bleeding
+بانكرياتايتس|التهاب البنكرياس=Pancreatitis
+كوليسيستيتس|التهاب المرارة=Cholecystitis
+ابنديسايتس|التهاب الزايدة|الزايدة الدودية=Appendicitis
+هيباتايتس|فيروس سي=Hepatitis
+سيروسيس|تليف الكبد=Liver Cirrhosis
+استسقاء|اسيتس=Ascites
+انيميا|فقر الدم=Anemia
+ثلاسيميا=Thalassemia
+ابيليبسي|صرع|تشنجات=Epilepsy
+منجايتس|التهاب سحائي|التهاب سحايا=Meningitis
+برونكيوليتس|التهاب شعبي=Bronchiolitis
+جاستروانتريتس|نزلة معوية=Gastroenteritis
+دهيدريشن|جفاف=Dehydration
+فراكتشر=Fracture
+اوستيو ارثرايتس|خشونة المفاصل=Osteoarthritis
+حصوات الكلى|حصوة في الكلى|كيدني ستون=Renal Calculi
+تضخم البروستاتا=BPH
+كوفيد|كورونا=COVID-19
+تاكيكاردي|تاكي كارديا|سرعة القلب=Tachycardia
+برادي كارديا|بطء القلب=Bradycardia
+دسبنيا|ضيق تنفس|ضيق في التنفس=Dyspnea
+انفراكشن|انفكشن|انفيكشن=Infection
+فيفر|سخونية=Fever
+بوست كابج|كابج=Post-CABG`);
+const GD=mk(`سيفترياكسون|روسيفين=Ceftriaxone
+اوجمنتين|اوجمنتن=Augmentin (Amoxicillin/Clavulanate)
+فانكومايسين|فانكو=Vancomycin
+ميروبينيم|ميرونيم=Meropenem
+تازوسين|تازوسن=Tazocin (Piperacillin/Tazobactam)
+سيبروفلوكساسين|سيبرو=Ciprofloxacin
+ليفوفلوكساسين|تافانيك=Levofloxacin
+ازيثروميسين|زيثروماكس=Azithromycin
+جنتاميسين|جنتامايسين=Gentamicin
+ميترونيدازول|فلاجيل=Metronidazole
+كليندامايسين|دالاسين=Clindamycin
+ايبوبروفين|بروفين=Ibuprofen
+ديكلوفيناك|فولتارين|كاتافلام=Diclofenac
+كيتورولاك=Ketorolac
+ترامادول|ترامال=Tramadol
+مورفين=Morphine
+فنتانيل=Fentanyl
+ميداسولام|ميداسلام|دورميكوم=Midazolam
+بروبوفول|ديبريفان=Propofol
+كيتامين=Ketamine
+نورادرينالين|نور ادرينالين=Noradrenaline
+ادرينالين=Adrenaline
+دوبامين=Dopamine
+دوبوتامين=Dobutamine
+هيبارين=Heparin
+انوكسابارين=Enoxaparin
+وارفارين|ماريفان=Warfarin
+اسبرين|اسبيرين|كارداسبرين=Aspirin
+بلافيكس|كلوبيدوجريل=Plavix (Clopidogrel)
+فيوروسيمايد=Furosemide
+الداكتون|سبيرونولاكتون=Aldactone (Spironolactone)
+اوميبرازول|لوسيك=Omeprazole
+نكسيوم|ايزوميبرازول=Nexium (Esomeprazole)
+بريمبران|ميتوكلوبراميد=Primperan (Metoclopramide)
+زوفران|اوندانسيترون=Zofran (Ondansetron)
+ريجولار انسولين|ريجولار=Regular Insulin
+لانتس=Lantus (Insulin glargine)
+ميكستارد=Mixtard insulin
+جلوكوفاج|ميتفورمين=Glucophage (Metformin)
+رينجر لاكتات|رينجر=Ringer Lactate
+دكستروز=Dextrose
+بوتاسيوم كلوريد|كي سي ال=KCl (Potassium Chloride)
+كالسيوم جلوكونيت=Calcium Gluconate
+ماغنسيوم سلفات|ماغنيسيوم=Magnesium Sulfate
+صودا بيكربونات|بيكربونات=Sodium Bicarbonate
+البومين=Albumin
+هيدروكورتيزون|سولوكورتيف=Hydrocortisone (Solu-Cortef)
+ديكساميثازون|ديكساميتازون=Dexamethasone
+سولوميدرول|سولو ميدرول=Solumedrol (Methylprednisolone)
+فنتولين|سالبوتامول=Ventolin (Salbutamol)
+بولميكورت|بوديسونايد=Pulmicort (Budesonide)
+اتروفنت|ايبراتروبيوم=Atrovent (Ipratropium)
+كونكور|بيسوبرولول=Concor (Bisoprolol)
+نورفاسك|املوديبين=Norvasc (Amlodipine)
+كابوتن|كابتوبريل=Capoten (Captopril)
+فاليوم|ديازيبام=Valium (Diazepam)
+كيبرا|ليفيتيراسيتام=Keppra (Levetiracetam)
+ديباكين|فالبروات=Depakine (Valproate)
+ديجوكسين|لانوكسين=Digoxin (Lanoxin)
+اميودارون|كوردارون=Amiodarone (Cordarone)
+اتورفاستاتين|ليبيتور=Atorvastatin (Lipitor)`);
+const GV=mk(`ضغط الدم|بلد بريشر|بريشر|برجر|ضغط=BP
+بالس|نبض=Pulse
+ريسبيراتوري ريت|ريسبيراتوري|ريسبراتوري=RR
+تمبراتشر|تيمبرتشر|تيمبريتشر|درجة الحرارة=Temp
+ساتشوريشن|ساتورشن=SpO2
+رندم بلد شوجر|راندوم بلد شوجر|رندوم بلد شوجر|بلد شوجر|بنات شوجر|ار بي اس|اربي اس=RBS
+شوجر=Sugar
+جي سي اس|جلاسجو كوما سكيل=GCS
+باين سكور|بين سكور=Pain score
+يورين اوتبوت|يورين اوت بوت=Urine output`);
+const nm=a=>[...new Set(a.map(x=>x[1].split(' (')[0].trim()))].map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+
+const GP2=mk(`عملت انتيوبيشن|ركبت انبوبة تنفس|ركبنا انبوبة تنفس=Intubation performed (ETT inserted)
+فكيت الانبوبة|اكستيوبيشن=Extubation done
+على الفنتيليتور|فنتيلاتور|تنفس صناعي=on Mechanical Ventilator
+بي باب|باي باب=BiPAP
+سي باب=CPAP
+انعاش قلبي رئوي|عملت انعاش|تدليك قلبي=CPR performed
+صدمة كهربائية|دي فيب=Defibrillation
+كارديوفيرجن=Cardioversion
+سنترال لاين|خط مركزي=Central line
+ارتيريال لاين|خط شرياني=Arterial line
+شيست تيوب|انبوبة صدرية=Chest tube
+نقلت دم|نقل دم|حقنت دم=Blood transfusion started
+غسلت المريض|حمام سرير=Bed bath given
+تغذية بالرايل|اطعمت بالرايل=NG feeding given
+غسيل معدة=Gastric lavage
+حقنة شرجية|اينيما=Enema given
+تغذية وريدية|تي بي ان=TPN
+اديت انسولين=Insulin administered
+ثقفت المريض|تثقيف المريض=Patient education provided
+هاند اوفر=Handover
+كونسنت=Consent obtained
+تراكشن=Traction
+بري اوب|تجهيز لعملية=Pre-op preparation
+بوست اوب|بعد العملية=Post-op care
+فوتوثيرابي|علاج ضوئي=Phototherapy
+كانجارو=Kangaroo care
+عزلت المريض|عزل=Isolation precautions
+قيدت المريض|تقييد=Restraints applied`);
+const GA=mk(`سي بي سي=CBC
+اي سي يو|عناية مركزة=ICU
+سي سي يو=CCU
+ان اي سي يو=NICU
+بي اي سي يو=PICU
+ايمرجنسي=ER
+ان بي او=NPO
+بي ار ان|عند اللزوم=PRN
+ستات|حالا|فورا=STAT
+اي في|بالوريد|وريدي=IV
+اي ام|بالعضل|حقنة عضل=IM
+اس سي|تحت الجلد=SC
+بي او|بالفم|عن طريق الفم=PO
+تحت اللسان=SL
+ان جي تي=NGT
+اي تي تي=ETT
+سي في سي=CVC
+سي في بي=CVP
+اي سي جي|رسم قلب=ECG
+ايكو=Echo
+سي تي|اشعة مقطعية=CT
+ام ار اي|رنين مغناطيسي=MRI
+سونار=Ultrasound
+شيست اكس راي|اشعة على الصدر=CXR
+ال اف تي|وظائف كبد=LFT
+كيه اف تي|وظائف كلى=KFT
+ايه بي جي|غازات الدم|غازات بالدم=ABG
+اي ان ار=INR
+بي تي تي=PTT
+هيموجلوبين=Hb
+سي كيه ام بي=CK-MB
+اتش بي اي وان سي=HbA1c
+اي اس ار=ESR
+سي ار بي=CRP
+ام ايه بي=MAP
+يو او بي=UOP
+دي ان ار=DNR
+كود بلو=Code Blue
+سي بي ار=CPR
+اتش تي ان=HTN
+دي ام=DM
+ايه اف=AF
+ايه ار دي اس=ARDS
+دي اي سي=DIC
+في ايه بي=VAP
+ار دي اس=RDS
+تي اي ايه=TIA
+جيرد=GERD
+اي بي دي=IBD`);
+const GU=mk(`مل في الساعة=ml/hr
+نقطة في الدقيقة=drops/min
+ملي جرام|ملجم|ملي جم=mg
+ميكروجرام|مايكروجرام=mcg
+جرام=g
+مللي لتر|ملي لتر|مل=ml
+لتر=L
+يونيت|وحدة دولية=units
+ميلي اكيفالنت=mEq
+في المية|في المائة|بالمية|بالمائة=%
+كل ([0-9]+) (?:ساعات|ساعة|ساعه)=q$1h
+مرتين يوميا|مرتين في اليوم=BID
+تلات مرات|ثلاث مرات=TID
+اربع مرات=QID
+مرة يوميا|مرة واحدة يوميا=OD
+قبل النوم=HS
+بعد الاكل=PC
+قبل الاكل|على الريق=AC
+هاف سالين|نص في المية سالين=Half Saline 0.45%
+دي فايف دبليو|دكستروز خمسة=D5W
+دي تن|دكستروز عشرة=D10W
+هارتمان=Hartmann
+مانيتول=Mannitol 20%
+جيلوفيوزين=Gelofusine
+هايبرتونك سالين|سالين مركز=Hypertonic Saline 3%
+كيس دم|وحدة دم|بي ار بي سي=PRBCs
+بلازما|اف اف بي=FFP
+صفائح=Platelets`);
+const GZ2=mk(`انجاينا=Angina
+ايه اس اس|انجاينا غير مستقرة=ACS
+توقف القلب|كارديك اريست=Cardiac arrest
+تامبوناد=Cardiac tamponade
+اندوكارديتس|التهاب بطانة القلب=Endocarditis
+بيركارديتس|التهاب غشاء القلب=Pericarditis
+كارديوميوباثي|اعتلال عضلة القلب=Cardiomyopathy
+هارت بلوك|احتباس قلبي=Heart block
+في تاك|في اف=VT / VF
+ايورتيك ديسكشن|تمزق الشريان الاورطي=Aortic dissection
+بلورال افيوجن|ماء على الرئة|تجمع سوائل رئوي=Pleural effusion
+نيوموثوراكس|استرواح صدري=Pneumothorax
+ريسبيراتوري فيلير|فشل تنفسي=Respiratory failure
+بلمونري ايديما|ارتشاح رئوي|ماء على الرئة=Pulmonary edema
+تي بي|سل رئوي=TB
+برونكيكتاسيس|توسع شعبي=Bronchiectasis
+نزلة برد|برد=Common cold
+انفلونزا=Influenza
+التهاب لوزتين|تونسيلايتس=Tonsillitis
+التهاب جيوب انفية|سينوسايتس=Sinusitis
+برونكايتس|التهاب شعب هوائية=Bronchitis
+هيد انجري|اصابة في الراس=Head injury
+نزيف في المخ|انتراكرانيال هيموريدج=Intracranial hemorrhage
+سبديورال=Subdural hematoma
+ورم في المخ|برين تيومر=Brain tumor
+جيلان باريه=Guillain-Barre syndrome
+ميازثينيا جرافيس=Myasthenia gravis
+هيدروسيفالس|استسقاء الدماغ=Hydrocephalus
+غيبوبة|كوما=Coma
+باركنسون=Parkinson's disease
+الزهايمر=Alzheimer's disease
+انسيفالايتس|التهاب الدماغ=Encephalitis
+قرحة معدة|بيبتيك البسر|ببتك البسر=Peptic ulcer
+قيء دموي|هيماتيميسيس=Hematemesis
+ميلينا|براز اسود=Melena
+هيباتك انسيفالوباثي|غيبوبة كبدية=Hepatic encephalopathy
+دوالي المريء|فاريسيس=Esophageal varices
+انسداد معوي|انتستينال اوبستراكشن=Intestinal obstruction
+بيريتونايتس|التهاب الغشاء البريتوني=Peritonitis
+فتق|هيرنيا=Hernia
+كرونز=Crohn's disease
+قولون عصبي=IBS
+نفروتك سيندروم=Nephrotic syndrome
+جلوميرولونفرايتس=Glomerulonephritis
+بيلونفرايتس|التهاب حوض الكلى=Pyelonephritis
+احتباس بول|يورينري ريتنشن=Urinary retention
+هيبوثايرويديزم|كسل الغدة الدرقية=Hypothyroidism
+هايبرثايرويديزم|زيادة نشاط الغدة الدرقية=Hyperthyroidism
+كوشنج=Cushing syndrome
+ادسون|فشل الغدة الكظرية=Adrenal insufficiency
+ليوكيميا|سرطان الدم=Leukemia
+ليمفوما=Lymphoma
+هيموفيليا=Hemophilia
+ثرومبوسايتوبينيا|نقص الصفائح=Thrombocytopenia
+سيكل سيل=Sickle cell disease
+هيبركالميا|زيادة البوتاسيوم=Hyperkalemia
+هيبوكالميا|نقص البوتاسيوم=Hypokalemia
+هيبوناترميا|نقص الصوديوم=Hyponatremia
+اسيدوسيس|حموضة الدم=Acidosis
+ديليريوم|هذيان=Delirium
+لوبس|الذئبة=Lupus
+ارثرايتس روماتويد|روماتويد=Rheumatoid arthritis
+جاوت|النقرس=Gout
+اوستيوبوروسيس|هشاشة العظام=Osteoporosis
+اوستيوميلايتس|التهاب العظام=Osteomyelitis
+كمبارتمنت سيندروم=Compartment syndrome
+انزلاق غضروفي|ديسك=Disc prolapse
+سيلوليتس|التهاب الانسجة الرخوة=Cellulitis
+خراج|ابسيس=Abscess
+حروق|بيرنز=Burns
+قرحة ضغط|بريشر السر|قرح الفراش=Pressure ulcer
+اكزيما=Eczema
+صدفية=Psoriasis
+جرب|سكابيس=Scabies
+ملاريا=Malaria
+تايفود|حمى التيفود=Typhoid fever
+دانج|حمى الضنك=Dengue
+اتش اي في|فيروس نقص المناعة=HIV
+تيتانوس|كزاز=Tetanus
+اناقيلاكسيس|صدمة تحسسية=Anaphylaxis
+ضربة شمس|هيت ستروك=Heat stroke
+غرق|دراونينج=Drowning
+تسمم|بويزونينج=Poisoning
+صدمة نزفية|هيموراجيك شوك=Hemorrhagic shock
+صدمة قلبية|كارديوجينيك شوك=Cardiogenic shock
+فشل اعضاء متعدد=Multi-organ failure
+ديابيتك كيتواسيدوسيس=DKA
+اكستريم بريماتشور|طفل خديج|خديج=Premature neonate
+يرقان الاطفال|نيونيتال جونديس=Neonatal jaundice
+تشنجات حرارية=Febrile convulsion
+شلل دماغي=Cerebral palsy
+متلازمة داون=Down syndrome
+حمى روماتيزمية=Rheumatic fever
+سوء تغذية=Malnutrition
+ابنديكتومي|استئصال الزايدة=Appendectomy
+كوليسيستيكتومي|استئصال المرارة=Cholecystectomy
+لابراتومي|فتح بطن=Laparotomy
+لابروسكوبي|منظار البطن=Laparoscopy
+سيزاريان|ولادة قيصرية=Cesarean section
+امبيوتيشن|بتر=Amputation
+او ار اي اف|تثبيت كسر=ORIF
+تي يو ار بي=TURP
+بي سي ان ال=PCNL
+دبل جي|دي جي ستنت=Double J stent
+نيفروستومي=Nephrostomy
+كولوستومي=Colostomy
+ايليوستومي=Ileostomy
+كرانيوتومي=Craniotomy
+ديالسيس|غسيل كلوي|همودياليسيس=Hemodialysis
+قسطرة قلبية|انجيو=Cardiac catheterization
+بي سي اي|دعامة|دعامات=PCI (stenting)
+تراكيوستومي=Tracheostomy
+ترقيع جلد=Skin graft
+بيوبسي|خزعة=Biopsy
+فتق|ترميم فتق=Hernia repair`);
+const GD2=mk(`امبيسلين=Ampicillin
+اموكسيسيلين|اموكسيل=Amoxicillin
+سيفوروكسيم|زينات=Cefuroxime (Zinnat)
+سيفوتاكسيم|كلافوران=Cefotaxime (Claforan)
+سيفترازيديم|فورتم=Ceftazidime (Fortum)
+سيفيبيم=Cefepime
+يوناسين=Unasyn (Ampicillin/Sulbactam)
+ايميبينيم|تينام=Imipenem (Tienam)
+كولستين=Colistin
+تيجيسيكلين=Tigecycline
+لاينزوليد|زيفوكس=Linezolid (Zyvox)
+دوكسيسيكلين=Doxycycline
+كلاريثروميسين|كلاسيد=Clarithromycin (Klacid)
+فلوكونازول|ديفلوكان=Fluconazole (Diflucan)
+اسيكلوفير=Acyclovir
+باراسيتامول|بيرفالجان|اباريت|بنادول=Paracetamol
+بيثيدين|ديميرول=Pethidine (Demerol)
+نالبوفين=Nalbuphine
+بوسكوبان=Buscopan (Hyoscine)
+دوفالاك|لاكتيولوز=Duphalac (Lactulose)
+ديلتيازيم=Diltiazem
+فيراباميل|ايسوبتين=Isoptin (Verapamil)
+نيتروجليسرين|جليسريل=Nitroglycerin (GTN)
+ايزوسوربيد=Isosorbide
+نيكارديبين=Nicardipine
+لابيتالول=Labetalol
+هيدرالازين=Hydralazine
+اينالابريل|ريناتك=Enalapril (Renitec)
+لوسارتان|كوزار=Cozaar (Losartan)
+فالسارتان|ديوفان=Diovan (Valsartan)
+هالوبيريدول|هالدول=Haldol (Haloperidol)
+لورازيبام|اتيفان=Ativan (Lorazepam)
+اسيتازولاميد=Acetazolamide
+فينيتوين|ابانوتين=Phenytoin (Epanutin)
+فينوباربيتال|لومينال=Luminal (Phenobarbital)
+كاربامازيبين|تيجريتول=Tegretol (Carbamazepine)
+نيوستيجمين=Neostigmine
+اتروبين=Atropine
+نالوكسون=Naloxone
+فلومازينيل=Flumazenil
+سكسينيل كولين=Succinylcholine
+روكورونيوم=Rocuronium
+نيمبكس|سيساتراكوريوم=Nimbex (Cisatracurium)
+ليفوثيروكسين|الترويكسين=Eltroxin (Levothyroxine)
+امينوفيلين=Aminophylline
+فيتامين ك=Vitamin K
+فيتامين د=Vitamin D
+فيتامين سي=Vitamin C
+فوليك اسيد|حمض الفوليك=Folic acid
+فيتامين بي 12|بي تويلف=Vitamin B12
+فيروجلوبين|حديد=Ferrous iron (Ferroglobin)`);
+const DRX=new RegExp(nm([...GD,...GD2]),'i'),DZX=new RegExp(nm([...GZ,...GZ2]),'ig');
+const gloss=t=>[[/(\d{2,3})\s*(?:على|اوفر|over)\s*(\d{2,3})/gi,'$1/$2'],...GP,...GP2,...GL,...GZ,...GZ2,...GD,...GD2,...GU,...GA,...GV].reduce((s,[r,v])=>s.replace(r,v),t);
 function toggleRec(){recOn?stopRec():startRec()}
 function startRec(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -396,14 +804,14 @@ function organize(){
  const raw=$('raw').value.trim();if(!raw){toast('سجل أو اكتب حالة المريض أولا');return}
  const c=gloss(raw);$('raw').value=c;
  const nm=c.match(/(?:المريض|المريضة|الحالة)\s+([^\d،,\.]+?)(?=\s+(?:\d+|عنده|عندها|محجوز|داخلة|بتشخيص|سنة))/),ag=c.match(/(\d{1,3})\s*(?:سنة|عام)/),dg=c.match(/(?:بتشخيص|تشخيص)\s*([^،,\.]+)/);
- let pt=(nm?nm[1].trim():'')+(ag?` (${ag[1]} yrs)`:'')+(dg?` — ${dg[1].trim()}`:'');if(!pt)pt=c.split(/[\.،\n]/)[0];
+ let pt=(nm?nm[1].trim():'')+(ag?` (${ag[1]} yrs)`:'')+(dg?` — ${dg[1].trim()}`:'');const dz=[...new Set(c.match(DZX)||[])];if(dz.length&&!dg)pt=(pt?pt+' — ':'')+dz.join(', ');if(!pt)pt=c.split(/[\.،\n]/)[0];
  const v=[],g=(rx,f)=>{const m=c.match(rx);if(m)v.push(f(m))};
- g(/(?:الضغط|BP)\s*[:\-]?\s*(\d{2,3}\s*\/\s*\d{2,3})/i,m=>`BP: ${m[1]}`);g(/(?:النبض|HR)\s*[:\-]?\s*(\d{2,3})/i,m=>`HR: ${m[1]}`);
- g(/(?:الأكسجين|SpO2)\s*[:\-]?\s*(\d{2,3})/i,m=>`SpO2: ${m[1]}%`);g(/(?:الحرارة|Temp)\s*[:\-]?\s*(\d{2}(?:\.\d)?)/i,m=>`Temp: ${m[1]}`);g(/(?:RBS|سكر الدم)\s*[:\-]?\s*(\d{2,3})/i,m=>`RBS: ${m[1]}`);
+ g(/(?:الضغط|BP)\s*[:\-]?\s*(\d{2,3}\s*\/\s*\d{2,3})/i,m=>`BP: ${m[1]}`);g(/(?:النبض|HR|Pulse|PR)\s*[:\-]?\s*(\d{2,3})/i,m=>`HR: ${m[1]}`);
+ g(/(?:الأكسجين|SpO2)\s*[:\-]?\s*(\d{2,3})/i,m=>`SpO2: ${m[1]}%`);g(/(?:الحرارة|Temp)\s*[:\-]?\s*(\d{2}(?:\.\d)?)/i,m=>`Temp: ${m[1]}`);g(/(?:RBS|سكر الدم)\s*[:\-]?\s*(\d{2,3})/i,m=>`RBS: ${m[1]}`);g(/RR\s*[:\-]?\s*(\d{1,2})/i,m=>`RR: ${m[1]}`);
  const s=c.split(/[\.،\n]+/).map(x=>x.trim()).filter(Boolean),pick=rx=>s.filter(x=>rx.test(x)).map(x=>'• '+x).join('\n');
  $('f_patient').value=pt;$('f_vitals').value=v.join(' | ');
- $('f_meds').value=pick(/Ceftriaxone|Vancomycin|Paracetamol|Lasix|Clexane|Pantoprazole|Insulin|Saline|IV|mg|ماشي على|بياخد|ماشية على|محلول/i);
- $('f_interventions').value=pick(/Cannula|Foley|Catheter|Dressing|Intake|تركيب|غيار|قسطرة/i);
+ $('f_meds').value=pick(new RegExp(DRX.source+'|Paracetamol|Lasix|Clexane|Pantoprazole|Insulin|Saline|IV|mg|ml|محلول','i'));
+ $('f_interventions').value=pick(/Cannula|Foley|Catheter|dressing|Intake|repositioned|Ryle|Suction|Nebulizer|elevated|Oxygen|care|inserted|changed|measured|monitoring|تركيب|غيار|قسطرة/i);
  $('f_condition').value=s.filter(x=>/واعي|مدرك|مستقرة|نهجان|ألم|drowsy|stable/i.test(x)).join(' — ');
  $('f_pending').value=pick(/CBC|ABG|CRP|Troponin|Kidney|Electrolytes|X-Ray|Echo|ECG|مطلوب|سحب|تحليل/i);
  showAn();toast('تم تنظيم التقرير، راجعه قبل الحفظ')}
@@ -426,6 +834,9 @@ function stx(){const a=Object.values(recs),sid=me.staffId,mine=a.filter(r=>r.fro
 async function chgPw(){const o=$('pw0').value,n=$('pw1').value;if(!o||n.length<6){toast('اكتب الحالية والجديدة (6 أحرف على الأقل)');return}
  try{const u=auth.currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));await u.updatePassword(n);$('pw0').value='';$('pw1').value='';toast('تم تغيير كلمة المرور')}catch(e){alert(errMsg(e))}}
 applyUI();
+
+const TEAM=['أسامة باشا','أحمد سويسة','أحمد الفقي','أحمد ابراهيم','أحمد ديل','أحمد مطاوع','أحمد خلاف','أحمد خليف','أروى أحمد','أروى اليمني','أروى سالم','أروى عبد المجيد','أروى محمد','أريج حسن','أسامة رجب','أسامة الحلبي','أسامة محمد','إسراء مصطفى','إسراء محمد'];
+function team(){$('tl').innerHTML=TEAM.map((n,i)=>`<div>${i+1}. ${n}</div>`).join('');$('tm').classList.add('on')}
 </script>
 </body>
 </html>
